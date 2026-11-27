@@ -1,6 +1,6 @@
 ---
-title: "DISTRIBUCIONES DE FRECUENCIAS"
-subtitle: "TALLER"
+title: "PRUEBAS DE HIPÓTESIS"
+subtitle: "Paramétricas y no paramétricas"
 author: 
   - name: Dagoberto Salgado Horta
     affiliation: "Universidad del Tolima"
