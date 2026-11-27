@@ -1,0 +1,1186 @@
+---
+title: "PRUEBAS DE HIPÓTESIS"
+subtitle: "Paramétricas y no paramétricas"
+author: 
+  - name: Dagoberto Salgado Horta
+    affiliation: "Universidad del Tolima"
+    affiliation-url: "https://www.ut.edu.co/"
+date: today
+lang: es
+title-block-banner: "#98b6ed"
+
+format:
+  html:
+    page-layout: full
+    fontsize: 14pt
+    toc: true
+    toc-depth: 3
+    toc-location: right
+    number-sections: true
+    code-fold: true
+    code-summary: "Ver código"
+    theme: dark
+    highlight-style: monokai
+    html-math-method: katex
+    smooth-scroll: true
+    link-external-newwindow: true
+    code-overflow: scroll
+    favicon: favicon.ico
+    css: estilos.css
+
+editor: visual
+
+knitr:
+  opts_chunk:
+    message: false
+    warning: false
+    fig.align: center
+    fig.width: 6
+    fig.height: 6
+    out.width: "70%"
+bibliography: references.bib
+---
+
+```{=html}
+<div style="position:absolute; top:10px; right:10px;">
+<img src="logo_ut.png" width="150">
+</div>
+```
+
+```{=html}
+<style>
+body{
+  background-color:#f7f6ed;
+  font-size:130%;
+  text-align:justify;
+}
+</style>
+```
+
+# .Cargar paquetes
+
+```{r}
+ipak <- function(pkg){
+
+  options(repos = c(CRAN="https://cloud.r-project.org"))
+
+  new.pkg <- pkg[!(pkg %in% rownames(installed.packages()))]
+
+  if(length(new.pkg)) install.packages(new.pkg, dependencies = TRUE)
+
+  invisible(lapply(pkg, function(p)
+    suppressPackageStartupMessages(library(p, character.only = TRUE))
+  ))
+}
+
+packages <- c("tidyverse","kableExtra","car","patchwork")
+
+ipak(packages)
+```
+
+[@tidyverse; @kableExtra; @car; @patchwork]
+
+# .Presentación
+
+Este documento desarrolla los principales procedimientos de inferencia estadística para comparar una media o dos condiciones poblacionales. Se trabajan tres escenarios:
+
+1.  Prueba de hipótesis para una media poblacional cuando la varianza poblacional es desconocida.
+2.  Prueba de hipótesis para la diferencia de medias en muestras pareadas.
+3.  Prueba de hipótesis para la diferencia de medias en dos muestras independientes, cuando las varianzas poblacionales desconocidas pueden considerarse iguales o diferentes.
+
+Para cada escenario se presentan conceptos, supuestos, hipótesis, pruebas gráficas y analíticas de normalidad, fórmulas, cálculos reproducibles en R, interpretación y alternativas no paramétricas.
+
+::: callout-important
+**Principio fundamental.** La selección de una prueba depende del diseño del estudio, del parámetro que se desea contrastar y de las características de los datos. No se debe elegir una prueba exclusivamente porque un test de normalidad produzca un valor p mayor o menor que 0.05.
+:::
+
+# .Conceptos generales
+
+## .Hipótesis nula y alternativa
+
+La hipótesis nula ($H_0$) representa la afirmación que se somete a contraste. La hipótesis alternativa ($H_1$ o $H_a$) representa la afirmación que se considera cuando los datos aportan evidencia suficiente contra $H_0$.
+
+Las pruebas pueden ser:
+
+- **Bilateral:** se busca detectar una diferencia en cualquier dirección.
+- **Unilateral a la derecha:** se busca evidencia de que un parámetro es mayor.
+- **Unilateral a la izquierda:** se busca evidencia de que un parámetro es menor.
+
+## .Nivel de significancia y valor p
+
+El nivel de significancia se representa mediante $\alpha$. En los ejemplos se utilizará:
+
+$$
+\alpha=0.05
+$$
+
+Regla general:
+
+- Si $p\leq\alpha$, se rechaza $H_0$.
+- Si $p>\alpha$, no se rechaza $H_0$.
+
+El valor p no es la probabilidad de que $H_0$ sea verdadera. Es la probabilidad, suponiendo cierta $H_0$, de obtener un resultado tan extremo como el observado o más extremo.
+
+## .Normalidad: exploración gráfica y analítica
+
+La normalidad se examina mediante:
+
+- Histograma y curva de densidad.
+- Gráfico de cuantiles normales (Q-Q).
+- Diagrama de caja para identificar asimetrías y posibles valores atípicos.
+- Prueba analítica de Shapiro-Wilk.
+
+En Shapiro-Wilk:
+
+$$
+H_0:\text{los datos proceden de una población normal}
+$$
+
+$$
+H_1:\text{los datos no proceden de una población normal}
+$$
+
+Un valor $p>0.05$ significa que no se encontró evidencia suficiente para rechazar la normalidad; no demuestra que la distribución sea exactamente normal.
+
+# .Prueba de hipótesis para una media poblacional con varianza desconocida
+
+## .Situación de investigación
+
+Una institución educativa establece que sus estudiantes deberían dedicar, en promedio, 12 horas semanales al estudio independiente. Un investigador selecciona una muestra aleatoria de 20 estudiantes y registra las horas de estudio semanal. Se desea determinar si el promedio poblacional es diferente de 12 horas.
+
+La variable es cuantitativa y se desconoce la varianza poblacional. Si la población es aproximadamente normal, se utiliza la **prueba t de Student para una muestra**.
+
+## .Datos muestrales
+
+```{r}
+horas <- c(
+  10, 12, 11, 13, 9, 14, 12, 11, 15, 10,
+  13, 12, 8, 14, 11, 13, 10, 12, 16, 9
+)
+
+length(horas)
+```
+
+## .Hipótesis
+
+Como se desea saber si el promedio es diferente de 12 horas, se plantea una prueba bilateral:
+
+$$
+H_0:\mu=12
+$$
+
+$$
+H_1:\mu\neq12
+$$
+
+Donde $\mu$ representa el promedio poblacional de horas semanales de estudio independiente.
+
+## .Estadísticos descriptivos
+
+```{r}
+tibble(
+  n = length(horas),
+  media = mean(horas),
+  desviacion_estandar = sd(horas),
+  varianza_muestral = var(horas),
+  minimo = min(horas),
+  maximo = max(horas)
+)
+```
+
+La desviación estándar muestral se utiliza para estimar la desviación estándar poblacional desconocida.
+
+## .Normalidad: pruebas gráficas
+
+**Histograma y densidad**
+
+```{r}
+ggplot(tibble(horas), aes(x = horas)) +
+  geom_histogram(
+    aes(y = after_stat(density)),
+    bins = 7,
+    color = "black",
+    fill = "skyblue",
+    alpha = 0.65
+  ) +
+  geom_density(color = "darkred", linewidth = 1) +
+  labs(
+    title = "Distribución de las horas de estudio",
+    x = "Horas semanales",
+    y = "Densidad"
+  ) +
+  theme_minimal()
+```
+
+**Gráfico Q-Q**
+
+```{r}
+ggplot(tibble(horas), aes(sample = horas)) +
+  stat_qq() +
+  stat_qq_line(color = "red", linewidth = 1) +
+  labs(
+    title = "Gráfico Q-Q de las horas de estudio",
+    x = "Cuantiles teóricos normales",
+    y = "Cuantiles muestrales"
+  ) +
+  theme_minimal()
+```
+
+**Diagrama de caja**
+
+```{r}
+ggplot(tibble(horas), aes(y = horas, x = "")) +
+  geom_boxplot(fill = "lightblue", width = 0.35) +
+  labs(
+    title = "Diagrama de caja de las horas de estudio",
+    x = NULL,
+    y = "Horas semanales"
+  ) +
+  theme_minimal()
+```
+
+## .Normalidad: prueba de Shapiro-Wilk
+
+```{r}
+normalidad_horas <- shapiro.test(horas)
+normalidad_horas
+```
+
+Hipótesis:
+
+$$
+H_0:\text{las horas de estudio proceden de una población normal}
+$$
+
+$$
+H_1:\text{las horas de estudio no proceden de una población normal}
+$$
+
+Se compara el valor p con 0.05 y se complementa la decisión con los gráficos.
+
+## .Estadístico de prueba t para una muestra
+
+Cuando la varianza poblacional es desconocida, se utiliza:
+
+$$
+t=\frac{\bar X-\mu_0}{S/\sqrt{n}}
+$$
+
+donde:
+
+- $\bar X$: media muestral.
+- $\mu_0$: media especificada en la hipótesis nula.
+- $S$: desviación estándar muestral.
+- $n$: tamaño de la muestra.
+
+Los grados de libertad son:
+
+$$
+gl=n-1
+$$
+
+Para el ejemplo, $\mu_0=12$.
+
+**Cálculo manual en R**
+
+```{r}
+mu0 <- 12
+n <- length(horas)
+media <- mean(horas)
+s <- sd(horas)
+
+error_estandar <- s / sqrt(n)
+t_calculado <- (media - mu0) / error_estandar
+grados_libertad <- n - 1
+
+p_bilateral <- 2 * pt(
+  -abs(t_calculado),
+  df = grados_libertad
+)
+
+t_critico <- qt(0.975, df = grados_libertad)
+
+data.frame(
+  media = media,
+  desviacion = s,
+  error_estandar = error_estandar,
+  t_calculado = t_calculado,
+  grados_libertad = grados_libertad,
+  t_critico_bilateral = t_critico,
+  valor_p = p_bilateral
+)
+```
+
+\*\*Prueba con la función `t.test()**`
+
+```{r}
+prueba_t_una_muestra <- t.test(
+  horas,
+  mu = 12,
+  alternative = "two.sided",
+  conf.level = 0.95
+)
+
+prueba_t_una_muestra
+```
+
+**Regla de decisión e interpretación**
+
+Si el valor p es menor o igual que 0.05, se rechaza $H_0$. De lo contrario, no se rechaza $H_0$.
+
+La conclusión debe redactarse en el contexto: si se rechaza $H_0$, hay evidencia de que el promedio poblacional de horas de estudio difiere de 12; si no se rechaza, no hay evidencia suficiente para afirmar que difiere de 12.
+
+## .Alternativas no paramétricas para una muestra
+
+Si la normalidad no resulta razonable, la prueba t puede no ser apropiada, especialmente con muestras pequeñas y asimetría o valores atípicos importantes. La alternativa depende del parámetro de interés.
+
+**A. Prueba de rangos con signo de Wilcoxon para una muestra**
+
+Se utiliza para contrastar una localización respecto a un valor de referencia. Su interpretación como contraste de la mediana requiere que la distribución de las diferencias respecto al valor de referencia sea aproximadamente simétrica.
+
+Hipótesis de localización:
+
+$$
+H_0:\theta=12
+\qquad
+H_1:\theta\neq12
+$$
+
+**En R:**
+
+```{r}
+wilcox.test(
+  horas,
+  mu = 12,
+  alternative = "two.sided",
+  exact = FALSE,
+  correct = TRUE
+)
+```
+
+La función de R presenta el estadístico `V`. Con empates o ceros, la aproximación asintótica es habitual. No debe interpretarse esta prueba como una prueba directa de igualdad de la media.
+
+**B. Prueba de los signos**
+
+La prueba de los signos utiliza únicamente si cada observación está por encima o por debajo del valor de referencia. No requiere simetría, pero suele tener menor potencia que Wilcoxon cuando se cumplen los supuestos de este último.
+
+```{r}
+diferencias <- horas - 12
+diferencias_no_cero <- diferencias[diferencias != 0]
+
+positivos <- sum(diferencias_no_cero > 0)
+negativos <- sum(diferencias_no_cero < 0)
+n_efectivo <- length(diferencias_no_cero)
+
+prueba_signos <- binom.test(
+  positivos,
+  n_efectivo,
+  p = 0.5,
+  alternative = "two.sided"
+)
+
+prueba_signos
+```
+
+La prueba de signos contrasta si la probabilidad de que una observación esté por encima del valor de referencia es 0.5, excluyendo los empates con dicho valor. Bajo una distribución continua, esto se relaciona con la mediana.
+
+::: callout-note
+**Distinción importante:** la prueba t de una muestra contrasta una media poblacional. Wilcoxon de una muestra y la prueba de signos contrastan parámetros de localización o mediana bajo sus condiciones; no son pruebas directas de la media.
+:::
+
+# .Prueba de hipótesis para diferencia de medias pareadas
+
+## .¿Qué son muestras pareadas?
+
+Las muestras son pareadas cuando cada observación de una condición está relacionada con una observación de la otra condición. Un caso frecuente es medir a los mismos estudiantes antes y después de una intervención.
+
+La unidad de análisis es la diferencia individual:
+
+$$
+d_i=X_{después,i}-X_{antes,i}
+$$
+
+La prueba t pareada se convierte en una prueba t de una muestra aplicada a las diferencias.
+
+## .Situación educativa
+
+Una institución implementa una estrategia de aprendizaje colaborativo en un grupo de 20 estudiantes de grado 11. Se aplica una prueba de Matemáticas antes y después de la estrategia, con puntuaciones de 0 a 100.
+
+Se desea establecer si el promedio de las calificaciones cambia después de la intervención.
+
+## .Datos muestrales
+
+```{r}
+pretest <- c(
+  58, 62, 65, 60, 55, 70, 68, 64, 59, 72,
+  63, 57, 66, 61, 69, 54, 67, 62, 56, 71
+)
+
+postest <- c(
+  65, 69, 70, 66, 61, 76, 76, 70, 66, 78,
+  70, 64, 69, 66, 74, 59, 72, 71, 60, 79
+)
+
+datos_pareados <- tibble(
+  estudiante = 1:20,
+  pretest = pretest,
+  postest = postest,
+  diferencia = postest - pretest
+)
+
+datos_pareados
+```
+
+## .Hipótesis
+
+Se define $d=\text{postest}-\text{pretest}$.
+
+Para una prueba bilateral:
+
+$$
+H_0:\mu_d=0
+$$
+
+$$
+H_1:\mu_d\neq0
+$$
+
+La hipótesis nula indica que no existe cambio promedio en la población. La alternativa indica que el cambio promedio es diferente de cero.
+
+## .Estadísticos descriptivos
+
+```{r}
+datos_pareados |>
+  summarise(
+    n = n(),
+    media_pretest = mean(pretest),
+    sd_pretest = sd(pretest),
+    media_postest = mean(postest),
+    sd_postest = sd(postest),
+    media_diferencias = mean(diferencia),
+    sd_diferencias = sd(diferencia)
+  )
+```
+
+## .Visualización de las mediciones
+
+**Gráfico de líneas por estudiante**
+
+```{r}
+datos_pareados |>
+  pivot_longer(
+    cols = c(pretest, postest),
+    names_to = "momento",
+    values_to = "calificacion"
+  ) |>
+  mutate(
+    momento = factor(
+      momento,
+      levels = c("pretest", "postest"),
+      labels = c("Antes", "Después")
+    )
+  ) |>
+  ggplot(aes(x = momento, y = calificacion, group = estudiante)) +
+  geom_line(alpha = 0.45) +
+  geom_point(size = 2) +
+  labs(
+    title = "Calificaciones antes y después de la estrategia",
+    x = "Momento de medición",
+    y = "Calificación"
+  ) +
+  theme_minimal()
+```
+
+**Distribución de las diferencias**
+
+```{r}
+ggplot(datos_pareados, aes(x = diferencia)) +
+  geom_histogram(
+    aes(y = after_stat(density)),
+    bins = 7,
+    color = "black",
+    fill = "lightgreen",
+    alpha = 0.7
+  ) +
+  geom_density(color = "darkgreen", linewidth = 1) +
+  labs(
+    title = "Distribución de las diferencias",
+    x = "Diferencia: postest - pretest",
+    y = "Densidad"
+  ) +
+  theme_minimal()
+```
+
+**Gráfico Q-Q de las diferencias**
+
+```{r}
+ggplot(datos_pareados, aes(sample = diferencia)) +
+  stat_qq() +
+  stat_qq_line(color = "red") +
+  labs(
+    title = "Gráfico Q-Q de las diferencias",
+    x = "Cuantiles teóricos normales",
+    y = "Cuantiles muestrales"
+  ) +
+  theme_minimal()
+```
+
+## .Normalidad en muestras pareadas
+
+En una prueba t pareada, el supuesto de normalidad se evalúa sobre las **diferencias**, no sobre el pretest y el postest por separado.
+
+```{r}
+normalidad_diferencias <- shapiro.test(
+  datos_pareados$diferencia
+)
+
+normalidad_diferencias
+```
+
+Hipótesis:
+
+$$
+H_0:\text{las diferencias proceden de una población normal}
+$$
+
+$$
+H_1:\text{las diferencias no proceden de una población normal}
+$$
+
+Se interpreta el valor p junto con el histograma, el Q-Q plot y la presencia de valores atípicos.
+
+## .Prueba t para muestras pareadas
+
+El estadístico es:
+
+$$
+t=\frac{\bar d-\mu_{d,0}}{S_d/\sqrt{n}}
+$$
+
+En el ejemplo, bajo la hipótesis nula, $\mu_{d,0}=0$. Los grados de libertad son $n-1$.
+
+**Cálculo manual en R**
+
+```{r}
+d <- postest - pretest
+
+n <- length(d)
+media_d <- mean(d)
+sd_d <- sd(d)
+ee_d <- sd_d / sqrt(n)
+
+t_pareada <- media_d / ee_d
+gl_pareada <- n - 1
+p_pareada <- 2 * pt(-abs(t_pareada), df = gl_pareada)
+t_critico_pareada <- qt(0.975, df = gl_pareada)
+
+data.frame(
+  n = n,
+  media_diferencias = media_d,
+  desviacion_diferencias = sd_d,
+  error_estandar = ee_d,
+  t_calculado = t_pareada,
+  grados_libertad = gl_pareada,
+  t_critico = t_critico_pareada,
+  valor_p = p_pareada
+)
+```
+
+**Prueba con `t.test()`**
+
+```{r}
+prueba_t_pareada <- t.test(
+  postest,
+  pretest,
+  paired = TRUE,
+  alternative = "two.sided",
+  conf.level = 0.95
+)
+
+prueba_t_pareada
+```
+
+**Interpretación**
+
+Si el valor p es menor o igual que 0.05, se rechaza $H_0$ y se concluye que existe evidencia de un cambio promedio entre las mediciones. Si el valor p es mayor que 0.05, no se encuentra evidencia suficiente de un cambio promedio.
+
+El signo de la diferencia media permite identificar la dirección del cambio. Como se definió postest menos pretest, una diferencia media positiva indica un aumento promedio.
+
+## .Alternativas no paramétricas para muestras pareadas
+
+**A. Wilcoxon de rangos con signo para muestras pareadas**
+
+Es una alternativa frecuente cuando la distribución de las diferencias no es aproximadamente normal. Se basa en los rangos de los valores absolutos de las diferencias y sus signos.
+
+Hipótesis de localización:
+
+$$
+H_0:\theta_d=0
+\qquad
+H_1:\theta_d\neq0
+$$
+
+La interpretación como contraste de la mediana de las diferencias requiere que la distribución de estas sea aproximadamente simétrica.
+
+```{r}
+wilcox_pareada <- wilcox.test(
+  postest,
+  pretest,
+  paired = TRUE,
+  alternative = "two.sided",
+  exact = FALSE,
+  correct = TRUE,
+  conf.int = TRUE
+)
+
+wilcox_pareada
+```
+
+En la salida de R para datos pareados se presenta el estadístico `V`. Los empates y diferencias iguales a cero afectan el cálculo de rangos y la aproximación utilizada.
+
+**B. Prueba de los signos para datos pareados**
+
+Cuando las diferencias son marcadamente asimétricas y no se desea asumir simetría, se puede utilizar la prueba de los signos.
+
+```{r}
+d <- postest - pretest
+d_no_cero <- d[d != 0]
+
+signos_positivos <- sum(d_no_cero > 0)
+n_signos <- length(d_no_cero)
+
+prueba_signos_pareada <- binom.test(
+  signos_positivos,
+  n_signos,
+  p = 0.5,
+  alternative = "two.sided"
+)
+
+prueba_signos_pareada
+```
+
+La prueba de signos evalúa si es igualmente probable que una diferencia sea positiva o negativa, bajo la hipótesis nula. No utiliza la magnitud de las diferencias y por eso suele ser menos potente que Wilcoxon cuando se cumplen los supuestos de este último.
+
+::: callout-warning
+No se deben tratar el pretest y el postest como dos muestras independientes: las calificaciones corresponden a los mismos estudiantes. Ignorar el emparejamiento altera el error estándar y la prueba estadística.
+:::
+
+# .Pruebas para dos muestras independientes
+
+## .¿Qué significa independencia?
+
+Dos muestras son independientes cuando las observaciones de un grupo no están emparejadas con las del otro. Por ejemplo, un grupo está compuesto por estudiantes que reciben metodología tradicional y otro por estudiantes distintos que reciben aprendizaje activo.
+
+La independencia debe justificarse a partir del diseño de investigación y del proceso de selección o asignación. No se comprueba mediante Shapiro-Wilk ni mediante Levene.
+
+## .Situación educativa y datos
+
+Una institución compara las calificaciones de dos grupos independientes de estudiantes de grado décimo:
+
+- Grupo 1: metodología tradicional.
+- Grupo 2: aprendizaje activo.
+
+Cada estudiante presenta una única calificación en la prueba de Matemáticas.
+
+```{r}
+tradicional <- c(
+  72, 75, 78, 74, 70, 77, 73, 76, 71, 79,
+  74, 72, 75, 77, 73
+)
+
+activo <- c(
+  68, 82, 75, 91, 73, 86, 79, 95, 70, 88,
+  77, 84, 92, 74, 81
+)
+
+datos_independientes <- tibble(
+  grupo = factor(
+    rep(
+      c("Tradicional", "Aprendizaje activo"),
+      each = 15
+    )
+  ),
+  calificacion = c(tradicional, activo)
+)
+
+datos_independientes
+```
+
+## .Descriptivos y gráficos
+
+```{r}
+datos_independientes |>
+  group_by(grupo) |>
+  summarise(
+    n = n(),
+    media = mean(calificacion),
+    desviacion = sd(calificacion),
+    varianza = var(calificacion),
+    mediana = median(calificacion),
+    minimo = min(calificacion),
+    maximo = max(calificacion),
+    .groups = "drop"
+  )
+```
+
+**Histogramas y densidad por grupo**
+
+```{r}
+ggplot(datos_independientes, aes(x = calificacion)) +
+  geom_histogram(
+    aes(y = after_stat(density)),
+    bins = 7,
+    color = "black",
+    fill = "skyblue",
+    alpha = 0.65
+  ) +
+  geom_density(color = "darkred", linewidth = 1) +
+  facet_wrap(~grupo, scales = "free") +
+  labs(
+    title = "Distribución de calificaciones por metodología",
+    x = "Calificación",
+    y = "Densidad"
+  ) +
+  theme_minimal()
+```
+
+**Gráficos Q-Q por grupo**
+
+```{r}
+ggplot(datos_independientes, aes(sample = calificacion)) +
+  stat_qq() +
+  stat_qq_line(color = "red") +
+  facet_wrap(~grupo, scales = "free") +
+  labs(
+    title = "Gráficos Q-Q por grupo",
+    x = "Cuantiles teóricos normales",
+    y = "Cuantiles muestrales"
+  ) +
+  theme_minimal()
+```
+
+**Diagramas de caja**
+
+```{r}
+ggplot(
+  datos_independientes,
+  aes(x = grupo, y = calificacion, fill = grupo)
+) +
+  geom_boxplot(alpha = 0.6) +
+  geom_jitter(width = 0.08, size = 2) +
+  labs(
+    title = "Comparación de calificaciones entre grupos",
+    x = "Metodología",
+    y = "Calificación"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+## .Pruebas analíticas de normalidad
+
+Se evalúa la normalidad de cada grupo por separado.
+
+```{r}
+shapiro_tradicional <- shapiro.test(tradicional)
+shapiro_activo <- shapiro.test(activo)
+
+shapiro_tradicional
+shapiro_activo
+```
+
+Hipótesis para cada grupo:
+
+$$
+H_0:\text{la población del grupo sigue una distribución normal}
+$$
+
+$$
+H_1:\text{la población del grupo no sigue una distribución normal}
+$$
+
+Se interpretan los valores p junto con los histogramas, los gráficos Q-Q y la revisión de valores atípicos.
+
+## .Homocedasticidad
+
+La homocedasticidad se refiere a la igualdad de varianzas poblacionales.
+
+$$
+H_0:\sigma_1^2=\sigma_2^2
+$$
+
+$$
+H_1:\sigma_1^2\neq\sigma_2^2
+$$
+
+Se utiliza Levene centrada en la mediana (Brown-Forsythe):
+
+```{r}
+prueba_levene <- car::leveneTest(
+  calificacion ~ grupo,
+  data = datos_independientes,
+  center = median
+)
+
+prueba_levene
+```
+
+Regla de decisión:
+
+- Si $p>0.05$, no se rechaza la igualdad de varianzas.
+- Si $p\leq0.05$, se rechaza la igualdad de varianzas.
+
+La prueba de Levene evalúa dispersión, no igualdad de medias. Una prueba de Levene significativa orienta a no utilizar la versión de Student que combina las varianzas como si fueran iguales.
+
+## .Caso A: varianzas poblacionales desconocidas pero iguales
+
+Cuando la normalidad es razonable y la igualdad de varianzas es plausible, se utiliza la prueba t de Student con varianza combinada.
+
+**Hipótesis**
+
+$$
+H_0:\mu_1=\mu_2
+$$
+
+$$
+H_1:\mu_1\neq\mu_2
+$$
+
+**Varianza combinada**
+
+$$
+S_p^2=
+\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}
+{n_1+n_2-2}
+$$
+
+**Estadístico t**
+
+$$
+t=\frac{\bar X_1-\bar X_2}
+{S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}
+$$
+
+Grados de libertad:
+
+$$
+gl=n_1+n_2-2
+$$
+
+**Cálculo en R**
+
+```{r}
+n1 <- length(tradicional)
+n2 <- length(activo)
+
+media1 <- mean(tradicional)
+media2 <- mean(activo)
+
+var1 <- var(tradicional)
+var2 <- var(activo)
+
+varianza_combinada <- (
+  (n1 - 1) * var1 + (n2 - 1) * var2
+) / (n1 + n2 - 2)
+
+sp <- sqrt(varianza_combinada)
+
+t_student <- (media1 - media2) /
+  (sp * sqrt(1/n1 + 1/n2))
+
+gl_student <- n1 + n2 - 2
+
+p_student <- 2 * pt(
+  -abs(t_student),
+  df = gl_student
+)
+
+data.frame(
+  media_grupo1 = media1,
+  media_grupo2 = media2,
+  varianza_combinada = varianza_combinada,
+  t_calculado = t_student,
+  grados_libertad = gl_student,
+  valor_p = p_student
+)
+```
+
+**Ejecución directa con R**
+
+```{r}
+prueba_student <- t.test(
+  tradicional,
+  activo,
+  alternative = "two.sided",
+  var.equal = TRUE,
+  conf.level = 0.95
+)
+
+prueba_student
+```
+
+**Interpretación:** el resultado de esta prueba corresponde al escenario en que las varianzas se consideran iguales. No se debe elegir esta opción si la evidencia y el contexto indican varianzas diferentes.
+
+## .Caso B: varianzas poblacionales desconocidas y diferentes
+
+Cuando la normalidad es razonable, pero la igualdad de varianzas no es plausible, se utiliza la prueba t de Welch.
+
+**Hipótesis**
+
+$$
+H_0:\mu_1=\mu_2
+$$
+
+$$
+H_1:\mu_1\neq\mu_2
+$$
+
+**Estadístico de Welch**
+
+$$
+t=\frac{\bar X_1-\bar X_2}
+{\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}}}
+$$
+
+**Grados de libertad aproximados:**
+
+$$
+gl=
+\frac{
+\left(\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}\right)^2
+}{
+\frac{\left(\frac{S_1^2}{n_1}\right)^2}{n_1-1}
++
+\frac{\left(\frac{S_2^2}{n_2}\right)^2}{n_2-1}
+}
+$$
+
+**Cálculo manual en R**
+
+```{r}
+ee_welch <- sqrt(var1/n1 + var2/n2)
+
+t_welch <- (media1 - media2) / ee_welch
+
+gl_welch <- (var1/n1 + var2/n2)^2 /
+  (
+    (var1/n1)^2/(n1 - 1) +
+    (var2/n2)^2/(n2 - 1)
+  )
+
+p_welch <- 2 * pt(
+  -abs(t_welch),
+  df = gl_welch
+)
+
+data.frame(
+  media_grupo1 = media1,
+  media_grupo2 = media2,
+  error_estandar = ee_welch,
+  t_calculado = t_welch,
+  grados_libertad = gl_welch,
+  valor_p = p_welch
+)
+```
+
+**Ejecución directa con R**
+
+```{r}
+prueba_welch <- t.test(
+  tradicional,
+  activo,
+  alternative = "two.sided",
+  var.equal = FALSE,
+  conf.level = 0.95
+)
+
+prueba_welch
+```
+
+**Interpretación**
+
+Si el valor p es menor o igual que 0.05, se rechaza la igualdad de medias poblacionales. El intervalo de confianza permite evaluar la magnitud y dirección de la diferencia.
+
+En este conjunto de datos, la dispersión del grupo de aprendizaje activo es mucho mayor que la del grupo tradicional. La prueba de Levene debe interpretarse antes de decidir entre Student con varianzas iguales y Welch.
+
+::: callout-note
+La prueba t de Welch es una alternativa válida y robusta frente a la desigualdad de varianzas. En la práctica, puede utilizarse como opción predeterminada para comparar dos medias independientes, incluso cuando las varianzas no parecen muy distintas.
+:::
+
+## .Alternativa no paramétrica para dos muestras independientes: Mann-Whitney
+
+Cuando la normalidad no resulta razonable y el objetivo es comparar las distribuciones o rangos de dos grupos independientes, se puede utilizar la prueba U de Mann-Whitney (en R aparece como Wilcoxon rank sum test).
+
+**Hipótesis**
+
+Formulación general:
+
+$$
+H_0:\text{las distribuciones de los dos grupos son iguales}
+$$
+
+$$
+H_1:\text{las distribuciones de los dos grupos son diferentes}
+$$
+
+Si las distribuciones tienen formas y dispersiones similares, puede interpretarse como una comparación de localización. No debe afirmarse automáticamente que contrasta medianas si las formas de las distribuciones son muy diferentes.
+
+**Procedimiento**
+
+1.  Combinar las observaciones de ambos grupos.
+2.  Ordenarlas de menor a mayor.
+3.  Asignar rangos; los empates reciben rangos promedio.
+4.  Sumar los rangos de cada grupo.
+5.  Calcular el estadístico de rangos y el valor p.
+6.  Tomar una decisión con $\alpha=0.05$.
+
+**Ejecución en R**
+
+```{r}
+prueba_mann_whitney <- wilcox.test(
+  tradicional,
+  activo,
+  alternative = "two.sided",
+  exact = FALSE,
+  correct = TRUE,
+  conf.int = TRUE
+)
+
+prueba_mann_whitney
+```
+
+En R, para dos muestras independientes, el estadístico se presenta como `W`. La convención de R no debe confundirse sin explicación con todas las definiciones tabulares del estadístico U.
+
+**Interpretación**
+
+- Si $p\leq0.05$, se rechaza la hipótesis nula de igualdad de distribuciones.
+- Si $p>0.05$, no se rechaza la hipótesis nula.
+
+La interpretación debe considerar la forma y dispersión de las distribuciones. Si estas son similares, se puede hablar de diferencia de localización; si no lo son, se debe mantener la conclusión sobre distribuciones/rangos.
+
+# .Resumen comparativo de pruebas y supuestos
+
+| Escenario | Prueba paramétrica | Alternativa no paramétrica |
+|------------------------|------------------------|------------------------|
+| Una muestra, una media, varianza poblacional desconocida | t de una muestra | Wilcoxon de una muestra o prueba de signos, para localización/mediana |
+| Dos mediciones relacionadas en los mismos sujetos | t pareada | Wilcoxon de rangos con signo o prueba de signos |
+| Dos grupos independientes, varianzas iguales | t de Student con varianza combinada | Mann-Whitney para distribuciones/rangos |
+| Dos grupos independientes, varianzas diferentes | t de Welch | Mann-Whitney para distribuciones/rangos |
+
+::: callout-warning
+Las alternativas no paramétricas no siempre contrastan el mismo parámetro que la prueba t. La prueba t contrasta medias. Wilcoxon y Mann-Whitney se basan en rangos y localización/distribución bajo condiciones particulares. Si el objetivo central es comparar medias, considere métodos robustos, bootstrap o pruebas de permutación apropiadas para la diferencia de medias.
+:::
+
+# .Ruta de decisión para seleccionar una prueba
+
+## .Una muestra
+
+1.  Definir si se desea contrastar una media poblacional.
+2.  Revisar el diseño, la variable y la distribución.
+3.  Si la normalidad es razonable, utilizar t de una muestra cuando la varianza poblacional es desconocida.
+4.  Si la normalidad no es razonable, considerar Wilcoxon de una muestra o prueba de signos, teniendo presente que contrastan localización y no directamente la media.
+
+## .Muestras pareadas
+
+1.  Confirmar que las observaciones están emparejadas.
+2.  Calcular las diferencias individuales.
+3.  Evaluar gráficamente y mediante Shapiro-Wilk la distribución de las diferencias.
+4.  Si las diferencias son aproximadamente normales y no presentan valores extremos problemáticos, utilizar t pareada.
+5.  Si no, considerar Wilcoxon pareada cuando la simetría sea plausible, o la prueba de signos si no se desea asumir simetría.
+
+## .Muestras independientes
+
+1.  Confirmar que los grupos son independientes.
+2.  Evaluar la distribución de cada grupo y revisar valores atípicos.
+3.  Si el análisis paramétrico es razonable, decidir entre Student con varianzas iguales y Welch.
+4.  Levene puede orientar sobre la igualdad de varianzas, pero Welch evita imponer igualdad.
+5.  Si la normalidad no es razonable y el objetivo es comparar distribuciones/rangos, considerar Mann-Whitney.
+
+# .Actividades propuestas
+
+## .Actividad 1. Una media poblacional
+
+Una universidad afirma que sus estudiantes dedican 15 horas semanales al trabajo autónomo. Se selecciona una muestra de 18 estudiantes y se registran las horas:
+
+```{r}
+actividad_1 <- c(
+  13, 16, 14, 15, 12, 17, 14, 16, 13,
+  15, 18, 14, 12, 16, 15, 13, 17, 14
+)
+```
+
+Desarrolle:
+
+1.  Formule las hipótesis para una prueba bilateral.
+2.  Calcule los estadísticos descriptivos.
+3.  Realice histograma, gráfico Q-Q y Shapiro-Wilk.
+4.  Si resulta razonable el supuesto de normalidad, aplique la prueba t de una muestra con $\mu_0=15$.
+5.  Interprete el valor p y el intervalo de confianza.
+6.  Aplique Wilcoxon de una muestra y explique por qué su parámetro de interés no es exactamente la media.
+
+## .Actividad 2. Diferencia de medias pareadas
+
+Una docente mide el desempeño de 12 estudiantes antes y después de una estrategia de tutoría:
+
+```{r}
+actividad_pre <- c(55, 60, 58, 62, 57, 64, 59, 61, 56, 63, 60, 58)
+actividad_post <- c(61, 66, 63, 67, 62, 70, 64, 65, 61, 68, 65, 62)
+```
+
+Desarrolle:
+
+1.  Defina la variable diferencia.
+2.  Formule las hipótesis para determinar si existe un cambio promedio.
+3.  Realice gráficos y Shapiro-Wilk sobre las diferencias.
+4.  Aplique la prueba t pareada si los supuestos son razonables.
+5.  Aplique Wilcoxon pareada y la prueba de signos.
+6.  Compare las conclusiones y explique qué parámetro evalúa cada prueba.
+
+## .Actividad 3. Dos muestras independientes
+
+Se comparan dos grupos independientes de estudiantes. Las calificaciones son:
+
+```{r}
+actividad_A <- c(65, 68, 70, 72, 67, 69, 71, 66, 73, 68, 70, 67)
+actividad_B <- c(70, 78, 74, 85, 69, 82, 76, 91, 73, 87, 79, 84)
+```
+
+Desarrolle:
+
+1.  Formule las hipótesis para comparar los promedios.
+2.  Calcule descriptivos y gráficos.
+3.  Realice Shapiro-Wilk para cada grupo.
+4.  Evalúe homocedasticidad mediante Levene.
+5.  Ejecute la prueba t de Student con varianzas iguales.
+6.  Ejecute la prueba t de Welch.
+7.  Ejecute Mann-Whitney.
+8.  Explique cuál prueba corresponde al objetivo y a los supuestos y compare sus interpretaciones.
+
+# .Plantilla de redacción de resultados
+
+## .Prueba t de una muestra
+
+“Se realizó una prueba t de una muestra para determinar si el promedio poblacional de \[variable\] difería de \[valor de referencia\]. Se obtuvo $t(gl)=...$, $p=...$, con un intervalo de confianza del 95 % de \[..., ...\]. Por tanto, \[se rechaza/no se rechaza\] la hipótesis nula. En el contexto del estudio, ...”.
+
+## .Prueba t pareada
+
+“Se compararon las mediciones de \[variable\] antes y después de \[intervención\] en los mismos participantes. La diferencia media fue de \[...\]. La prueba t pareada produjo $t(gl)=...$, $p=...$. Por tanto, ...”.
+
+## .Prueba t para muestras independientes
+
+“Se compararon las medias de \[variable\] entre \[grupo 1\] y \[grupo 2\]. Tras revisar la distribución y la igualdad de varianzas, se utilizó la prueba \[Student/Welch\]. El resultado fue $t(gl)=...$, $p=...$, con un intervalo de confianza del 95 % de \[..., ...\]. Por tanto, ...”.
+
+## .Prueba no paramétrica
+
+“Se aplicó la prueba \[Wilcoxon/Mann-Whitney/prueba de signos\] para comparar \[localización/distribuciones/dirección de las diferencias\] entre \[...\]. Se obtuvo un valor p de \[...\]. Por tanto, ...”.
+
+# .Conclusiones
+
+La inferencia estadística exige identificar correctamente el diseño y el parámetro de interés:
+
+- Para una media poblacional con varianza desconocida, la prueba t de una muestra contrasta la media utilizando la desviación estándar muestral.
+- Para mediciones relacionadas, la prueba t pareada analiza las diferencias individuales y evalúa la normalidad de esas diferencias.
+- Para dos grupos independientes, Student con varianza combinada supone varianzas iguales; Welch permite varianzas diferentes.
+- Las pruebas no paramétricas ofrecen alternativas basadas en rangos o signos, pero no necesariamente contrastan el mismo parámetro que las pruebas t.
+
+La interpretación debe incluir hipótesis, estadístico, grados de libertad cuando corresponda, valor p, intervalo de confianza y conclusión contextual. La significancia estadística debe complementarse con la magnitud del efecto y la relevancia educativa del resultado.
