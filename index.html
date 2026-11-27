@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.4.553">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Dagoberto Salgado Horta">
+
+<title>DISTRIBUCIONES DE FRECUENCIAS</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+<style>
+
+      .quarto-title-block .quarto-title-banner {
+        background: #98b6ed;
+      }
+</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-page-left">
+      <h1 class="title">DISTRIBUCIONES DE FRECUENCIAS</h1>
+            <p class="subtitle lead">TALLER</p>
+                      </div>
+  </div>
+    
+  <div class="quarto-title-meta-author column-page-left">
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-heading">Afiliación</div>
+    
+      <div class="quarto-title-meta-contents">
+      <p class="author">Dagoberto Salgado Horta </p>
+    </div>
+    <div class="quarto-title-meta-contents">
+          <p class="affiliation">
+              <a href="https://www.ut.edu.co/">
+              Universidad del Tolima
+              </a>
+            </p>
+        </div>
+    </div>
+
+  <div class="quarto-title-meta column-page-left">
+
+        
+      <div>
+      <div class="quarto-title-meta-heading">Fecha de publicación</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">27 de noviembre de 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#cargar-paquetes" id="toc-cargar-paquetes" class="nav-link active" data-scroll-target="#cargar-paquetes"><span class="header-section-number">1</span> .Cargar paquetes</a></li>
+  <li><a href="#presentación" id="toc-presentación" class="nav-link" data-scroll-target="#presentación"><span class="header-section-number">2</span> .Presentación</a></li>
+  <li><a href="#conceptos-generales" id="toc-conceptos-generales" class="nav-link" data-scroll-target="#conceptos-generales"><span class="header-section-number">3</span> .Conceptos generales</a>
+  <ul class="collapse">
+  <li><a href="#hipótesis-nula-y-alternativa" id="toc-hipótesis-nula-y-alternativa" class="nav-link" data-scroll-target="#hipótesis-nula-y-alternativa"><span class="header-section-number">3.1</span> .Hipótesis nula y alternativa</a></li>
+  <li><a href="#nivel-de-significancia-y-valor-p" id="toc-nivel-de-significancia-y-valor-p" class="nav-link" data-scroll-target="#nivel-de-significancia-y-valor-p"><span class="header-section-number">3.2</span> .Nivel de significancia y valor p</a></li>
+  <li><a href="#normalidad-exploración-gráfica-y-analítica" id="toc-normalidad-exploración-gráfica-y-analítica" class="nav-link" data-scroll-target="#normalidad-exploración-gráfica-y-analítica"><span class="header-section-number">3.3</span> .Normalidad: exploración gráfica y analítica</a></li>
+  </ul></li>
+  <li><a href="#prueba-de-hipótesis-para-una-media-poblacional-con-varianza-desconocida" id="toc-prueba-de-hipótesis-para-una-media-poblacional-con-varianza-desconocida" class="nav-link" data-scroll-target="#prueba-de-hipótesis-para-una-media-poblacional-con-varianza-desconocida"><span class="header-section-number">4</span> .Prueba de hipótesis para una media poblacional con varianza desconocida</a>
+  <ul class="collapse">
+  <li><a href="#situación-de-investigación" id="toc-situación-de-investigación" class="nav-link" data-scroll-target="#situación-de-investigación"><span class="header-section-number">4.1</span> .Situación de investigación</a></li>
+  <li><a href="#datos-muestrales" id="toc-datos-muestrales" class="nav-link" data-scroll-target="#datos-muestrales"><span class="header-section-number">4.2</span> .Datos muestrales</a></li>
+  <li><a href="#hipótesis" id="toc-hipótesis" class="nav-link" data-scroll-target="#hipótesis"><span class="header-section-number">4.3</span> .Hipótesis</a></li>
+  <li><a href="#estadísticos-descriptivos" id="toc-estadísticos-descriptivos" class="nav-link" data-scroll-target="#estadísticos-descriptivos"><span class="header-section-number">4.4</span> .Estadísticos descriptivos</a></li>
+  <li><a href="#normalidad-pruebas-gráficas" id="toc-normalidad-pruebas-gráficas" class="nav-link" data-scroll-target="#normalidad-pruebas-gráficas"><span class="header-section-number">4.5</span> .Normalidad: pruebas gráficas</a></li>
+  <li><a href="#normalidad-prueba-de-shapiro-wilk" id="toc-normalidad-prueba-de-shapiro-wilk" class="nav-link" data-scroll-target="#normalidad-prueba-de-shapiro-wilk"><span class="header-section-number">4.6</span> .Normalidad: prueba de Shapiro-Wilk</a></li>
+  <li><a href="#estadístico-de-prueba-t-para-una-muestra" id="toc-estadístico-de-prueba-t-para-una-muestra" class="nav-link" data-scroll-target="#estadístico-de-prueba-t-para-una-muestra"><span class="header-section-number">4.7</span> .Estadístico de prueba t para una muestra</a></li>
+  <li><a href="#alternativas-no-paramétricas-para-una-muestra" id="toc-alternativas-no-paramétricas-para-una-muestra" class="nav-link" data-scroll-target="#alternativas-no-paramétricas-para-una-muestra"><span class="header-section-number">4.8</span> .Alternativas no paramétricas para una muestra</a></li>
+  </ul></li>
+  <li><a href="#prueba-de-hipótesis-para-diferencia-de-medias-pareadas" id="toc-prueba-de-hipótesis-para-diferencia-de-medias-pareadas" class="nav-link" data-scroll-target="#prueba-de-hipótesis-para-diferencia-de-medias-pareadas"><span class="header-section-number">5</span> .Prueba de hipótesis para diferencia de medias pareadas</a>
+  <ul class="collapse">
+  <li><a href="#qué-son-muestras-pareadas" id="toc-qué-son-muestras-pareadas" class="nav-link" data-scroll-target="#qué-son-muestras-pareadas"><span class="header-section-number">5.1</span> .¿Qué son muestras pareadas?</a></li>
+  <li><a href="#situación-educativa" id="toc-situación-educativa" class="nav-link" data-scroll-target="#situación-educativa"><span class="header-section-number">5.2</span> .Situación educativa</a></li>
+  <li><a href="#datos-muestrales-1" id="toc-datos-muestrales-1" class="nav-link" data-scroll-target="#datos-muestrales-1"><span class="header-section-number">5.3</span> .Datos muestrales</a></li>
+  <li><a href="#hipótesis-1" id="toc-hipótesis-1" class="nav-link" data-scroll-target="#hipótesis-1"><span class="header-section-number">5.4</span> .Hipótesis</a></li>
+  <li><a href="#estadísticos-descriptivos-1" id="toc-estadísticos-descriptivos-1" class="nav-link" data-scroll-target="#estadísticos-descriptivos-1"><span class="header-section-number">5.5</span> .Estadísticos descriptivos</a></li>
+  <li><a href="#visualización-de-las-mediciones" id="toc-visualización-de-las-mediciones" class="nav-link" data-scroll-target="#visualización-de-las-mediciones"><span class="header-section-number">5.6</span> .Visualización de las mediciones</a></li>
+  <li><a href="#normalidad-en-muestras-pareadas" id="toc-normalidad-en-muestras-pareadas" class="nav-link" data-scroll-target="#normalidad-en-muestras-pareadas"><span class="header-section-number">5.7</span> .Normalidad en muestras pareadas</a></li>
+  <li><a href="#prueba-t-para-muestras-pareadas" id="toc-prueba-t-para-muestras-pareadas" class="nav-link" data-scroll-target="#prueba-t-para-muestras-pareadas"><span class="header-section-number">5.8</span> .Prueba t para muestras pareadas</a></li>
+  <li><a href="#alternativas-no-paramétricas-para-muestras-pareadas" id="toc-alternativas-no-paramétricas-para-muestras-pareadas" class="nav-link" data-scroll-target="#alternativas-no-paramétricas-para-muestras-pareadas"><span class="header-section-number">5.9</span> .Alternativas no paramétricas para muestras pareadas</a></li>
+  </ul></li>
+  <li><a href="#pruebas-para-dos-muestras-independientes" id="toc-pruebas-para-dos-muestras-independientes" class="nav-link" data-scroll-target="#pruebas-para-dos-muestras-independientes"><span class="header-section-number">6</span> .Pruebas para dos muestras independientes</a>
+  <ul class="collapse">
+  <li><a href="#qué-significa-independencia" id="toc-qué-significa-independencia" class="nav-link" data-scroll-target="#qué-significa-independencia"><span class="header-section-number">6.1</span> .¿Qué significa independencia?</a></li>
+  <li><a href="#situación-educativa-y-datos" id="toc-situación-educativa-y-datos" class="nav-link" data-scroll-target="#situación-educativa-y-datos"><span class="header-section-number">6.2</span> .Situación educativa y datos</a></li>
+  <li><a href="#descriptivos-y-gráficos" id="toc-descriptivos-y-gráficos" class="nav-link" data-scroll-target="#descriptivos-y-gráficos"><span class="header-section-number">6.3</span> .Descriptivos y gráficos</a></li>
+  <li><a href="#pruebas-analíticas-de-normalidad" id="toc-pruebas-analíticas-de-normalidad" class="nav-link" data-scroll-target="#pruebas-analíticas-de-normalidad"><span class="header-section-number">6.4</span> .Pruebas analíticas de normalidad</a></li>
+  <li><a href="#homocedasticidad" id="toc-homocedasticidad" class="nav-link" data-scroll-target="#homocedasticidad"><span class="header-section-number">6.5</span> .Homocedasticidad</a></li>
+  <li><a href="#caso-a-varianzas-poblacionales-desconocidas-pero-iguales" id="toc-caso-a-varianzas-poblacionales-desconocidas-pero-iguales" class="nav-link" data-scroll-target="#caso-a-varianzas-poblacionales-desconocidas-pero-iguales"><span class="header-section-number">6.6</span> .Caso A: varianzas poblacionales desconocidas pero iguales</a></li>
+  <li><a href="#caso-b-varianzas-poblacionales-desconocidas-y-diferentes" id="toc-caso-b-varianzas-poblacionales-desconocidas-y-diferentes" class="nav-link" data-scroll-target="#caso-b-varianzas-poblacionales-desconocidas-y-diferentes"><span class="header-section-number">6.7</span> .Caso B: varianzas poblacionales desconocidas y diferentes</a></li>
+  <li><a href="#alternativa-no-paramétrica-para-dos-muestras-independientes-mann-whitney" id="toc-alternativa-no-paramétrica-para-dos-muestras-independientes-mann-whitney" class="nav-link" data-scroll-target="#alternativa-no-paramétrica-para-dos-muestras-independientes-mann-whitney"><span class="header-section-number">6.8</span> .Alternativa no paramétrica para dos muestras independientes: Mann-Whitney</a></li>
+  </ul></li>
+  <li><a href="#resumen-comparativo-de-pruebas-y-supuestos" id="toc-resumen-comparativo-de-pruebas-y-supuestos" class="nav-link" data-scroll-target="#resumen-comparativo-de-pruebas-y-supuestos"><span class="header-section-number">7</span> .Resumen comparativo de pruebas y supuestos</a></li>
+  <li><a href="#ruta-de-decisión-para-seleccionar-una-prueba" id="toc-ruta-de-decisión-para-seleccionar-una-prueba" class="nav-link" data-scroll-target="#ruta-de-decisión-para-seleccionar-una-prueba"><span class="header-section-number">8</span> .Ruta de decisión para seleccionar una prueba</a>
+  <ul class="collapse">
+  <li><a href="#una-muestra" id="toc-una-muestra" class="nav-link" data-scroll-target="#una-muestra"><span class="header-section-number">8.1</span> .Una muestra</a></li>
+  <li><a href="#muestras-pareadas" id="toc-muestras-pareadas" class="nav-link" data-scroll-target="#muestras-pareadas"><span class="header-section-number">8.2</span> .Muestras pareadas</a></li>
+  <li><a href="#muestras-independientes" id="toc-muestras-independientes" class="nav-link" data-scroll-target="#muestras-independientes"><span class="header-section-number">8.3</span> .Muestras independientes</a></li>
+  </ul></li>
+  <li><a href="#actividades-propuestas" id="toc-actividades-propuestas" class="nav-link" data-scroll-target="#actividades-propuestas"><span class="header-section-number">9</span> .Actividades propuestas</a>
+  <ul class="collapse">
+  <li><a href="#actividad-1.-una-media-poblacional" id="toc-actividad-1.-una-media-poblacional" class="nav-link" data-scroll-target="#actividad-1.-una-media-poblacional"><span class="header-section-number">9.1</span> .Actividad 1. Una media poblacional</a></li>
+  <li><a href="#actividad-2.-diferencia-de-medias-pareadas" id="toc-actividad-2.-diferencia-de-medias-pareadas" class="nav-link" data-scroll-target="#actividad-2.-diferencia-de-medias-pareadas"><span class="header-section-number">9.2</span> .Actividad 2. Diferencia de medias pareadas</a></li>
+  <li><a href="#actividad-3.-dos-muestras-independientes" id="toc-actividad-3.-dos-muestras-independientes" class="nav-link" data-scroll-target="#actividad-3.-dos-muestras-independientes"><span class="header-section-number">9.3</span> .Actividad 3. Dos muestras independientes</a></li>
+  </ul></li>
+  <li><a href="#plantilla-de-redacción-de-resultados" id="toc-plantilla-de-redacción-de-resultados" class="nav-link" data-scroll-target="#plantilla-de-redacción-de-resultados"><span class="header-section-number">10</span> .Plantilla de redacción de resultados</a>
+  <ul class="collapse">
+  <li><a href="#prueba-t-de-una-muestra" id="toc-prueba-t-de-una-muestra" class="nav-link" data-scroll-target="#prueba-t-de-una-muestra"><span class="header-section-number">10.1</span> .Prueba t de una muestra</a></li>
+  <li><a href="#prueba-t-pareada" id="toc-prueba-t-pareada" class="nav-link" data-scroll-target="#prueba-t-pareada"><span class="header-section-number">10.2</span> .Prueba t pareada</a></li>
+  <li><a href="#prueba-t-para-muestras-independientes" id="toc-prueba-t-para-muestras-independientes" class="nav-link" data-scroll-target="#prueba-t-para-muestras-independientes"><span class="header-section-number">10.3</span> .Prueba t para muestras independientes</a></li>
+  <li><a href="#prueba-no-paramétrica" id="toc-prueba-no-paramétrica" class="nav-link" data-scroll-target="#prueba-no-paramétrica"><span class="header-section-number">10.4</span> .Prueba no paramétrica</a></li>
+  </ul></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones"><span class="header-section-number">11</span> .Conclusiones</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
+
+
+
+
+
+<div style="position:absolute; top:10px; right:10px;">
+<img src="logo_ut.png" width="150">
+</div>
+<style>
+body{
+  background-color:#f7f6ed;
+  font-size:130%;
+  text-align:justify;
+}
+</style>
+<section id="cargar-paquetes" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> .Cargar paquetes</h1>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ipak <span class="ot">&lt;-</span> <span class="cf">function</span>(pkg){</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">options</span>(<span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN=</span><span class="st">"https://cloud.r-project.org"</span>))</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  new.pkg <span class="ot">&lt;-</span> pkg[<span class="sc">!</span>(pkg <span class="sc">%in%</span> <span class="fu">rownames</span>(<span class="fu">installed.packages</span>()))]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">length</span>(new.pkg)) <span class="fu">install.packages</span>(new.pkg, <span class="at">dependencies =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">invisible</span>(<span class="fu">lapply</span>(pkg, <span class="cf">function</span>(p)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suppressPackageStartupMessages</span>(<span class="fu">library</span>(p, <span class="at">character.only =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>packages <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"tidyverse"</span>,<span class="st">"kableExtra"</span>,<span class="st">"car"</span>,<span class="st">"patchwork"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">ipak</span>(packages)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+<p><span class="citation" data-cites="tidyverse kableExtra car patchwork">(<a href="#ref-tidyverse" role="doc-biblioref">Wickham et&nbsp;al. 2019</a>; <a href="#ref-kableExtra" role="doc-biblioref">Zhu 2024</a>; <a href="#ref-car" role="doc-biblioref">Fox y Weisberg 2019</a>; <a href="#ref-patchwork" role="doc-biblioref">Pedersen 2025</a>)</span></p>
+</section>
+<section id="presentación" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> .Presentación</h1>
+<p>Este documento desarrolla los principales procedimientos de inferencia estadística para comparar una media o dos condiciones poblacionales. Se trabajan tres escenarios:</p>
+<ol type="1">
+<li>Prueba de hipótesis para una media poblacional cuando la varianza poblacional es desconocida.</li>
+<li>Prueba de hipótesis para la diferencia de medias en muestras pareadas.</li>
+<li>Prueba de hipótesis para la diferencia de medias en dos muestras independientes, cuando las varianzas poblacionales desconocidas pueden considerarse iguales o diferentes.</li>
+</ol>
+<p>Para cada escenario se presentan conceptos, supuestos, hipótesis, pruebas gráficas y analíticas de normalidad, fórmulas, cálculos reproducibles en R, interpretación y alternativas no paramétricas.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Importante
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Principio fundamental.</strong> La selección de una prueba depende del diseño del estudio, del parámetro que se desea contrastar y de las características de los datos. No se debe elegir una prueba exclusivamente porque un test de normalidad produzca un valor p mayor o menor que 0.05.</p>
+</div>
+</div>
+</section>
+<section id="conceptos-generales" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> .Conceptos generales</h1>
+<section id="hipótesis-nula-y-alternativa" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="hipótesis-nula-y-alternativa"><span class="header-section-number">3.1</span> .Hipótesis nula y alternativa</h2>
+<p>La hipótesis nula (<span class="math inline">H_0</span>) representa la afirmación que se somete a contraste. La hipótesis alternativa (<span class="math inline">H_1</span> o <span class="math inline">H_a</span>) representa la afirmación que se considera cuando los datos aportan evidencia suficiente contra <span class="math inline">H_0</span>.</p>
+<p>Las pruebas pueden ser:</p>
+<ul>
+<li><strong>Bilateral:</strong> se busca detectar una diferencia en cualquier dirección.</li>
+<li><strong>Unilateral a la derecha:</strong> se busca evidencia de que un parámetro es mayor.</li>
+<li><strong>Unilateral a la izquierda:</strong> se busca evidencia de que un parámetro es menor.</li>
+</ul>
+</section>
+<section id="nivel-de-significancia-y-valor-p" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="nivel-de-significancia-y-valor-p"><span class="header-section-number">3.2</span> .Nivel de significancia y valor p</h2>
+<p>El nivel de significancia se representa mediante <span class="math inline">\alpha</span>. En los ejemplos se utilizará:</p>
+<p><span class="math display">
+\alpha=0.05
+</span></p>
+<p>Regla general:</p>
+<ul>
+<li>Si <span class="math inline">p\leq\alpha</span>, se rechaza <span class="math inline">H_0</span>.</li>
+<li>Si <span class="math inline">p&gt;\alpha</span>, no se rechaza <span class="math inline">H_0</span>.</li>
+</ul>
+<p>El valor p no es la probabilidad de que <span class="math inline">H_0</span> sea verdadera. Es la probabilidad, suponiendo cierta <span class="math inline">H_0</span>, de obtener un resultado tan extremo como el observado o más extremo.</p>
+</section>
+<section id="normalidad-exploración-gráfica-y-analítica" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="normalidad-exploración-gráfica-y-analítica"><span class="header-section-number">3.3</span> .Normalidad: exploración gráfica y analítica</h2>
+<p>La normalidad se examina mediante:</p>
+<ul>
+<li>Histograma y curva de densidad.</li>
+<li>Gráfico de cuantiles normales (Q-Q).</li>
+<li>Diagrama de caja para identificar asimetrías y posibles valores atípicos.</li>
+<li>Prueba analítica de Shapiro-Wilk.</li>
+</ul>
+<p>En Shapiro-Wilk:</p>
+<p><span class="math display">
+H_0:\text{los datos proceden de una población normal}
+</span></p>
+<p><span class="math display">
+H_1:\text{los datos no proceden de una población normal}
+</span></p>
+<p>Un valor <span class="math inline">p&gt;0.05</span> significa que no se encontró evidencia suficiente para rechazar la normalidad; no demuestra que la distribución sea exactamente normal.</p>
+</section>
+</section>
+<section id="prueba-de-hipótesis-para-una-media-poblacional-con-varianza-desconocida" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> .Prueba de hipótesis para una media poblacional con varianza desconocida</h1>
+<section id="situación-de-investigación" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="situación-de-investigación"><span class="header-section-number">4.1</span> .Situación de investigación</h2>
+<p>Una institución educativa establece que sus estudiantes deberían dedicar, en promedio, 12 horas semanales al estudio independiente. Un investigador selecciona una muestra aleatoria de 20 estudiantes y registra las horas de estudio semanal. Se desea determinar si el promedio poblacional es diferente de 12 horas.</p>
+<p>La variable es cuantitativa y se desconoce la varianza poblacional. Si la población es aproximadamente normal, se utiliza la <strong>prueba t de Student para una muestra</strong>.</p>
+</section>
+<section id="datos-muestrales" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="datos-muestrales"><span class="header-section-number">4.2</span> .Datos muestrales</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>horas <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">11</span>, <span class="dv">13</span>, <span class="dv">9</span>, <span class="dv">14</span>, <span class="dv">12</span>, <span class="dv">11</span>, <span class="dv">15</span>, <span class="dv">10</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dv">13</span>, <span class="dv">12</span>, <span class="dv">8</span>, <span class="dv">14</span>, <span class="dv">11</span>, <span class="dv">13</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">9</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(horas)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 20</code></pre>
+</div>
+</div>
+</section>
+<section id="hipótesis" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="hipótesis"><span class="header-section-number">4.3</span> .Hipótesis</h2>
+<p>Como se desea saber si el promedio es diferente de 12 horas, se plantea una prueba bilateral:</p>
+<p><span class="math display">
+H_0:\mu=12
+</span></p>
+<p><span class="math display">
+H_1:\mu\neq12
+</span></p>
+<p>Donde <span class="math inline">\mu</span> representa el promedio poblacional de horas semanales de estudio independiente.</p>
+</section>
+<section id="estadísticos-descriptivos" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="estadísticos-descriptivos"><span class="header-section-number">4.4</span> .Estadísticos descriptivos</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">n =</span> <span class="fu">length</span>(horas),</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">media =</span> <span class="fu">mean</span>(horas),</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">desviacion_estandar =</span> <span class="fu">sd</span>(horas),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">varianza_muestral =</span> <span class="fu">var</span>(horas),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">minimo =</span> <span class="fu">min</span>(horas),</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">maximo =</span> <span class="fu">max</span>(horas)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 6
+      n media desviacion_estandar varianza_muestral minimo maximo
+  &lt;int&gt; &lt;dbl&gt;               &lt;dbl&gt;             &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
+1    20  11.8                2.10              4.41      8     16</code></pre>
+</div>
+</div>
+<p>La desviación estándar muestral se utiliza para estimar la desviación estándar poblacional desconocida.</p>
+</section>
+<section id="normalidad-pruebas-gráficas" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="normalidad-pruebas-gráficas"><span class="header-section-number">4.5</span> .Normalidad: pruebas gráficas</h2>
+<p><strong>Histograma y densidad</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">tibble</span>(horas), <span class="fu">aes</span>(<span class="at">x =</span> horas)) <span class="sc">+</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">after_stat</span>(density)),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">bins =</span> <span class="dv">7</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"skyblue"</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.65</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">color =</span> <span class="st">"darkred"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Distribución de las horas de estudio"</span>,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Horas semanales"</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Densidad"</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Gráfico Q-Q</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">tibble</span>(horas), <span class="fu">aes</span>(<span class="at">sample =</span> horas)) <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq_line</span>(<span class="at">color =</span> <span class="st">"red"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Gráfico Q-Q de las horas de estudio"</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Cuantiles teóricos normales"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Cuantiles muestrales"</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Diagrama de caja</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">tibble</span>(horas), <span class="fu">aes</span>(<span class="at">y =</span> horas, <span class="at">x =</span> <span class="st">""</span>)) <span class="sc">+</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"lightblue"</span>, <span class="at">width =</span> <span class="fl">0.35</span>) <span class="sc">+</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Diagrama de caja de las horas de estudio"</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Horas semanales"</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="normalidad-prueba-de-shapiro-wilk" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="normalidad-prueba-de-shapiro-wilk"><span class="header-section-number">4.6</span> .Normalidad: prueba de Shapiro-Wilk</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>normalidad_horas <span class="ot">&lt;-</span> <span class="fu">shapiro.test</span>(horas)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>normalidad_horas</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  horas
+W = 0.9784, p-value = 0.9119</code></pre>
+</div>
+</div>
+<p>Hipótesis:</p>
+<p><span class="math display">
+H_0:\text{las horas de estudio proceden de una población normal}
+</span></p>
+<p><span class="math display">
+H_1:\text{las horas de estudio no proceden de una población normal}
+</span></p>
+<p>Se compara el valor p con 0.05 y se complementa la decisión con los gráficos.</p>
+</section>
+<section id="estadístico-de-prueba-t-para-una-muestra" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="estadístico-de-prueba-t-para-una-muestra"><span class="header-section-number">4.7</span> .Estadístico de prueba t para una muestra</h2>
+<p>Cuando la varianza poblacional es desconocida, se utiliza:</p>
+<p><span class="math display">
+t=\frac{\bar X-\mu_0}{S/\sqrt{n}}
+</span></p>
+<p>donde:</p>
+<ul>
+<li><span class="math inline">\bar X</span>: media muestral.</li>
+<li><span class="math inline">\mu_0</span>: media especificada en la hipótesis nula.</li>
+<li><span class="math inline">S</span>: desviación estándar muestral.</li>
+<li><span class="math inline">n</span>: tamaño de la muestra.</li>
+</ul>
+<p>Los grados de libertad son:</p>
+<p><span class="math display">
+gl=n-1
+</span></p>
+<p>Para el ejemplo, <span class="math inline">\mu_0=12</span>.</p>
+<p><strong>Cálculo manual en R</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>mu0 <span class="ot">&lt;-</span> <span class="dv">12</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(horas)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>media <span class="ot">&lt;-</span> <span class="fu">mean</span>(horas)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">sd</span>(horas)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>error_estandar <span class="ot">&lt;-</span> s <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>t_calculado <span class="ot">&lt;-</span> (media <span class="sc">-</span> mu0) <span class="sc">/</span> error_estandar</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>grados_libertad <span class="ot">&lt;-</span> n <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>p_bilateral <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">abs</span>(t_calculado),</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">df =</span> grados_libertad</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>t_critico <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> grados_libertad)</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">media =</span> media,</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">desviacion =</span> s,</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">error_estandar =</span> error_estandar,</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">t_calculado =</span> t_calculado,</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">grados_libertad =</span> grados_libertad,</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">t_critico_bilateral =</span> t_critico,</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">valor_p =</span> p_bilateral</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  media desviacion error_estandar t_calculado grados_libertad
+1 11.75   2.099499      0.4694622  -0.5325243              19
+  t_critico_bilateral   valor_p
+1            2.093024 0.6005361</code></pre>
+</div>
+</div>
+<p>**Prueba con la función <code>t.test()**</code></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>prueba_t_una_muestra <span class="ot">&lt;-</span> <span class="fu">t.test</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  horas,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">mu =</span> <span class="dv">12</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">conf.level =</span> <span class="fl">0.95</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>prueba_t_una_muestra</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One Sample t-test
+
+data:  horas
+t = -0.53252, df = 19, p-value = 0.6005
+alternative hypothesis: true mean is not equal to 12
+95 percent confidence interval:
+ 10.7674 12.7326
+sample estimates:
+mean of x 
+    11.75 </code></pre>
+</div>
+</div>
+<p><strong>Regla de decisión e interpretación</strong></p>
+<p>Si el valor p es menor o igual que 0.05, se rechaza <span class="math inline">H_0</span>. De lo contrario, no se rechaza <span class="math inline">H_0</span>.</p>
+<p>La conclusión debe redactarse en el contexto: si se rechaza <span class="math inline">H_0</span>, hay evidencia de que el promedio poblacional de horas de estudio difiere de 12; si no se rechaza, no hay evidencia suficiente para afirmar que difiere de 12.</p>
+</section>
+<section id="alternativas-no-paramétricas-para-una-muestra" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="alternativas-no-paramétricas-para-una-muestra"><span class="header-section-number">4.8</span> .Alternativas no paramétricas para una muestra</h2>
+<p>Si la normalidad no resulta razonable, la prueba t puede no ser apropiada, especialmente con muestras pequeñas y asimetría o valores atípicos importantes. La alternativa depende del parámetro de interés.</p>
+<p><strong>A. Prueba de rangos con signo de Wilcoxon para una muestra</strong></p>
+<p>Se utiliza para contrastar una localización respecto a un valor de referencia. Su interpretación como contraste de la mediana requiere que la distribución de las diferencias respecto al valor de referencia sea aproximadamente simétrica.</p>
+<p>Hipótesis de localización:</p>
+<p><span class="math display">
+H_0:\theta=12
+\qquad
+H_1:\theta\neq12
+</span></p>
+<p><strong>En R:</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  horas,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">mu =</span> <span class="dv">12</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">exact =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">correct =</span> <span class="cn">TRUE</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon signed rank test with continuity correction
+
+data:  horas
+V = 57, p-value = 0.5834
+alternative hypothesis: true location is not equal to 12</code></pre>
+</div>
+</div>
+<p>La función de R presenta el estadístico <code>V</code>. Con empates o ceros, la aproximación asintótica es habitual. No debe interpretarse esta prueba como una prueba directa de igualdad de la media.</p>
+<p><strong>B. Prueba de los signos</strong></p>
+<p>La prueba de los signos utiliza únicamente si cada observación está por encima o por debajo del valor de referencia. No requiere simetría, pero suele tener menor potencia que Wilcoxon cuando se cumplen los supuestos de este último.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>diferencias <span class="ot">&lt;-</span> horas <span class="sc">-</span> <span class="dv">12</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>diferencias_no_cero <span class="ot">&lt;-</span> diferencias[diferencias <span class="sc">!=</span> <span class="dv">0</span>]</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>positivos <span class="ot">&lt;-</span> <span class="fu">sum</span>(diferencias_no_cero <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>negativos <span class="ot">&lt;-</span> <span class="fu">sum</span>(diferencias_no_cero <span class="sc">&lt;</span> <span class="dv">0</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>n_efectivo <span class="ot">&lt;-</span> <span class="fu">length</span>(diferencias_no_cero)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>prueba_signos <span class="ot">&lt;-</span> <span class="fu">binom.test</span>(</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  positivos,</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  n_efectivo,</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">p =</span> <span class="fl">0.5</span>,</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>prueba_signos</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Exact binomial test
+
+data:  positivos and n_efectivo
+number of successes = 7, number of trials = 16, p-value = 0.8036
+alternative hypothesis: true probability of success is not equal to 0.5
+95 percent confidence interval:
+ 0.1975341 0.7012231
+sample estimates:
+probability of success 
+                0.4375 </code></pre>
+</div>
+</div>
+<p>La prueba de signos contrasta si la probabilidad de que una observación esté por encima del valor de referencia es 0.5, excluyendo los empates con dicho valor. Bajo una distribución continua, esto se relaciona con la mediana.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Distinción importante:</strong> la prueba t de una muestra contrasta una media poblacional. Wilcoxon de una muestra y la prueba de signos contrastan parámetros de localización o mediana bajo sus condiciones; no son pruebas directas de la media.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="prueba-de-hipótesis-para-diferencia-de-medias-pareadas" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> .Prueba de hipótesis para diferencia de medias pareadas</h1>
+<section id="qué-son-muestras-pareadas" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="qué-son-muestras-pareadas"><span class="header-section-number">5.1</span> .¿Qué son muestras pareadas?</h2>
+<p>Las muestras son pareadas cuando cada observación de una condición está relacionada con una observación de la otra condición. Un caso frecuente es medir a los mismos estudiantes antes y después de una intervención.</p>
+<p>La unidad de análisis es la diferencia individual:</p>
+<p><span class="math display">
+d_i=X_{después,i}-X_{antes,i}
+</span></p>
+<p>La prueba t pareada se convierte en una prueba t de una muestra aplicada a las diferencias.</p>
+</section>
+<section id="situación-educativa" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="situación-educativa"><span class="header-section-number">5.2</span> .Situación educativa</h2>
+<p>Una institución implementa una estrategia de aprendizaje colaborativo en un grupo de 20 estudiantes de grado 11. Se aplica una prueba de Matemáticas antes y después de la estrategia, con puntuaciones de 0 a 100.</p>
+<p>Se desea establecer si el promedio de las calificaciones cambia después de la intervención.</p>
+</section>
+<section id="datos-muestrales-1" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="datos-muestrales-1"><span class="header-section-number">5.3</span> .Datos muestrales</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>pretest <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="dv">58</span>, <span class="dv">62</span>, <span class="dv">65</span>, <span class="dv">60</span>, <span class="dv">55</span>, <span class="dv">70</span>, <span class="dv">68</span>, <span class="dv">64</span>, <span class="dv">59</span>, <span class="dv">72</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="dv">63</span>, <span class="dv">57</span>, <span class="dv">66</span>, <span class="dv">61</span>, <span class="dv">69</span>, <span class="dv">54</span>, <span class="dv">67</span>, <span class="dv">62</span>, <span class="dv">56</span>, <span class="dv">71</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>postest <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="dv">65</span>, <span class="dv">69</span>, <span class="dv">70</span>, <span class="dv">66</span>, <span class="dv">61</span>, <span class="dv">76</span>, <span class="dv">76</span>, <span class="dv">70</span>, <span class="dv">66</span>, <span class="dv">78</span>,</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  <span class="dv">70</span>, <span class="dv">64</span>, <span class="dv">69</span>, <span class="dv">66</span>, <span class="dv">74</span>, <span class="dv">59</span>, <span class="dv">72</span>, <span class="dv">71</span>, <span class="dv">60</span>, <span class="dv">79</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>datos_pareados <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">estudiante =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>,</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">pretest =</span> pretest,</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">postest =</span> postest,</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">diferencia =</span> postest <span class="sc">-</span> pretest</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>datos_pareados</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 20 × 4
+   estudiante pretest postest diferencia
+        &lt;int&gt;   &lt;dbl&gt;   &lt;dbl&gt;      &lt;dbl&gt;
+ 1          1      58      65          7
+ 2          2      62      69          7
+ 3          3      65      70          5
+ 4          4      60      66          6
+ 5          5      55      61          6
+ 6          6      70      76          6
+ 7          7      68      76          8
+ 8          8      64      70          6
+ 9          9      59      66          7
+10         10      72      78          6
+11         11      63      70          7
+12         12      57      64          7
+13         13      66      69          3
+14         14      61      66          5
+15         15      69      74          5
+16         16      54      59          5
+17         17      67      72          5
+18         18      62      71          9
+19         19      56      60          4
+20         20      71      79          8</code></pre>
+</div>
+</div>
+</section>
+<section id="hipótesis-1" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="hipótesis-1"><span class="header-section-number">5.4</span> .Hipótesis</h2>
+<p>Se define <span class="math inline">d=\text{postest}-\text{pretest}</span>.</p>
+<p>Para una prueba bilateral:</p>
+<p><span class="math display">
+H_0:\mu_d=0
+</span></p>
+<p><span class="math display">
+H_1:\mu_d\neq0
+</span></p>
+<p>La hipótesis nula indica que no existe cambio promedio en la población. La alternativa indica que el cambio promedio es diferente de cero.</p>
+</section>
+<section id="estadísticos-descriptivos-1" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="estadísticos-descriptivos-1"><span class="header-section-number">5.5</span> .Estadísticos descriptivos</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>datos_pareados <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">media_pretest =</span> <span class="fu">mean</span>(pretest),</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_pretest =</span> <span class="fu">sd</span>(pretest),</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">media_postest =</span> <span class="fu">mean</span>(postest),</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_postest =</span> <span class="fu">sd</span>(postest),</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">media_diferencias =</span> <span class="fu">mean</span>(diferencia),</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_diferencias =</span> <span class="fu">sd</span>(diferencia)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 7
+      n media_pretest sd_pretest media_postest sd_postest media_diferencias
+  &lt;int&gt;         &lt;dbl&gt;      &lt;dbl&gt;         &lt;dbl&gt;      &lt;dbl&gt;             &lt;dbl&gt;
+1    20          63.0       5.48          69.0       5.77               6.1
+# ℹ 1 more variable: sd_diferencias &lt;dbl&gt;</code></pre>
+</div>
+</div>
+</section>
+<section id="visualización-de-las-mediciones" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="visualización-de-las-mediciones"><span class="header-section-number">5.6</span> .Visualización de las mediciones</h2>
+<p><strong>Gráfico de líneas por estudiante</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>datos_pareados <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">c</span>(pretest, postest),</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"momento"</span>,</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"calificacion"</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">momento =</span> <span class="fu">factor</span>(</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>      momento,</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"pretest"</span>, <span class="st">"postest"</span>),</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Antes"</span>, <span class="st">"Después"</span>)</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> momento, <span class="at">y =</span> calificacion, <span class="at">group =</span> estudiante)) <span class="sc">+</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.45</span>) <span class="sc">+</span></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Calificaciones antes y después de la estrategia"</span>,</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Momento de medición"</span>,</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Calificación"</span></span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Distribución de las diferencias</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(datos_pareados, <span class="fu">aes</span>(<span class="at">x =</span> diferencia)) <span class="sc">+</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">after_stat</span>(density)),</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">bins =</span> <span class="dv">7</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"lightgreen"</span>,</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.7</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">color =</span> <span class="st">"darkgreen"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Distribución de las diferencias"</span>,</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Diferencia: postest - pretest"</span>,</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Densidad"</span></span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Gráfico Q-Q de las diferencias</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(datos_pareados, <span class="fu">aes</span>(<span class="at">sample =</span> diferencia)) <span class="sc">+</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq_line</span>(<span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Gráfico Q-Q de las diferencias"</span>,</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Cuantiles teóricos normales"</span>,</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Cuantiles muestrales"</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="normalidad-en-muestras-pareadas" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="normalidad-en-muestras-pareadas"><span class="header-section-number">5.7</span> .Normalidad en muestras pareadas</h2>
+<p>En una prueba t pareada, el supuesto de normalidad se evalúa sobre las <strong>diferencias</strong>, no sobre el pretest y el postest por separado.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>normalidad_diferencias <span class="ot">&lt;-</span> <span class="fu">shapiro.test</span>(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  datos_pareados<span class="sc">$</span>diferencia</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>normalidad_diferencias</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  datos_pareados$diferencia
+W = 0.96255, p-value = 0.5959</code></pre>
+</div>
+</div>
+<p>Hipótesis:</p>
+<p><span class="math display">
+H_0:\text{las diferencias proceden de una población normal}
+</span></p>
+<p><span class="math display">
+H_1:\text{las diferencias no proceden de una población normal}
+</span></p>
+<p>Se interpreta el valor p junto con el histograma, el Q-Q plot y la presencia de valores atípicos.</p>
+</section>
+<section id="prueba-t-para-muestras-pareadas" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="prueba-t-para-muestras-pareadas"><span class="header-section-number">5.8</span> .Prueba t para muestras pareadas</h2>
+<p>El estadístico es:</p>
+<p><span class="math display">
+t=\frac{\bar d-\mu_{d,0}}{S_d/\sqrt{n}}
+</span></p>
+<p>En el ejemplo, bajo la hipótesis nula, <span class="math inline">\mu_{d,0}=0</span>. Los grados de libertad son <span class="math inline">n-1</span>.</p>
+<p><strong>Cálculo manual en R</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> postest <span class="sc">-</span> pretest</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(d)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>media_d <span class="ot">&lt;-</span> <span class="fu">mean</span>(d)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>sd_d <span class="ot">&lt;-</span> <span class="fu">sd</span>(d)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>ee_d <span class="ot">&lt;-</span> sd_d <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>t_pareada <span class="ot">&lt;-</span> media_d <span class="sc">/</span> ee_d</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>gl_pareada <span class="ot">&lt;-</span> n <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>p_pareada <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span><span class="fu">abs</span>(t_pareada), <span class="at">df =</span> gl_pareada)</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>t_critico_pareada <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> gl_pareada)</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">n =</span> n,</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">media_diferencias =</span> media_d,</span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">desviacion_diferencias =</span> sd_d,</span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">error_estandar =</span> ee_d,</span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">t_calculado =</span> t_pareada,</span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">grados_libertad =</span> gl_pareada,</span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">t_critico =</span> t_critico_pareada,</span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">valor_p =</span> p_pareada</span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   n media_diferencias desviacion_diferencias error_estandar t_calculado
+1 20               6.1               1.447321      0.3236307    18.84864
+  grados_libertad t_critico      valor_p
+1              19  2.093024 9.331501e-14</code></pre>
+</div>
+</div>
+<p><strong>Prueba con <code>t.test()</code></strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>prueba_t_pareada <span class="ot">&lt;-</span> <span class="fu">t.test</span>(</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  postest,</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  pretest,</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">paired =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span>,</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">conf.level =</span> <span class="fl">0.95</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>prueba_t_pareada</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Paired t-test
+
+data:  postest and pretest
+t = 18.849, df = 19, p-value = 9.332e-14
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ 5.422633 6.777367
+sample estimates:
+mean difference 
+            6.1 </code></pre>
+</div>
+</div>
+<p><strong>Interpretación</strong></p>
+<p>Si el valor p es menor o igual que 0.05, se rechaza <span class="math inline">H_0</span> y se concluye que existe evidencia de un cambio promedio entre las mediciones. Si el valor p es mayor que 0.05, no se encuentra evidencia suficiente de un cambio promedio.</p>
+<p>El signo de la diferencia media permite identificar la dirección del cambio. Como se definió postest menos pretest, una diferencia media positiva indica un aumento promedio.</p>
+</section>
+<section id="alternativas-no-paramétricas-para-muestras-pareadas" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="alternativas-no-paramétricas-para-muestras-pareadas"><span class="header-section-number">5.9</span> .Alternativas no paramétricas para muestras pareadas</h2>
+<p><strong>A. Wilcoxon de rangos con signo para muestras pareadas</strong></p>
+<p>Es una alternativa frecuente cuando la distribución de las diferencias no es aproximadamente normal. Se basa en los rangos de los valores absolutos de las diferencias y sus signos.</p>
+<p>Hipótesis de localización:</p>
+<p><span class="math display">
+H_0:\theta_d=0
+\qquad
+H_1:\theta_d\neq0
+</span></p>
+<p>La interpretación como contraste de la mediana de las diferencias requiere que la distribución de estas sea aproximadamente simétrica.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>wilcox_pareada <span class="ot">&lt;-</span> <span class="fu">wilcox.test</span>(</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  postest,</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  pretest,</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">paired =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span>,</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">exact =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">correct =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">conf.int =</span> <span class="cn">TRUE</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>wilcox_pareada</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon signed rank test with continuity correction
+
+data:  postest and pretest
+V = 210, p-value = 8.776e-05
+alternative hypothesis: true location shift is not equal to 0
+95 percent confidence interval:
+ 5.499953 6.999919
+sample estimates:
+(pseudo)median 
+             6 </code></pre>
+</div>
+</div>
+<p>En la salida de R para datos pareados se presenta el estadístico <code>V</code>. Los empates y diferencias iguales a cero afectan el cálculo de rangos y la aproximación utilizada.</p>
+<p><strong>B. Prueba de los signos para datos pareados</strong></p>
+<p>Cuando las diferencias son marcadamente asimétricas y no se desea asumir simetría, se puede utilizar la prueba de los signos.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> postest <span class="sc">-</span> pretest</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>d_no_cero <span class="ot">&lt;-</span> d[d <span class="sc">!=</span> <span class="dv">0</span>]</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>signos_positivos <span class="ot">&lt;-</span> <span class="fu">sum</span>(d_no_cero <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>n_signos <span class="ot">&lt;-</span> <span class="fu">length</span>(d_no_cero)</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>prueba_signos_pareada <span class="ot">&lt;-</span> <span class="fu">binom.test</span>(</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>  signos_positivos,</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>  n_signos,</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">p =</span> <span class="fl">0.5</span>,</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a>prueba_signos_pareada</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Exact binomial test
+
+data:  signos_positivos and n_signos
+number of successes = 20, number of trials = 20, p-value = 1.907e-06
+alternative hypothesis: true probability of success is not equal to 0.5
+95 percent confidence interval:
+ 0.8315665 1.0000000
+sample estimates:
+probability of success 
+                     1 </code></pre>
+</div>
+</div>
+<p>La prueba de signos evalúa si es igualmente probable que una diferencia sea positiva o negativa, bajo la hipótesis nula. No utiliza la magnitud de las diferencias y por eso suele ser menos potente que Wilcoxon cuando se cumplen los supuestos de este último.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advertencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>No se deben tratar el pretest y el postest como dos muestras independientes: las calificaciones corresponden a los mismos estudiantes. Ignorar el emparejamiento altera el error estándar y la prueba estadística.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="pruebas-para-dos-muestras-independientes" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> .Pruebas para dos muestras independientes</h1>
+<section id="qué-significa-independencia" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="qué-significa-independencia"><span class="header-section-number">6.1</span> .¿Qué significa independencia?</h2>
+<p>Dos muestras son independientes cuando las observaciones de un grupo no están emparejadas con las del otro. Por ejemplo, un grupo está compuesto por estudiantes que reciben metodología tradicional y otro por estudiantes distintos que reciben aprendizaje activo.</p>
+<p>La independencia debe justificarse a partir del diseño de investigación y del proceso de selección o asignación. No se comprueba mediante Shapiro-Wilk ni mediante Levene.</p>
+</section>
+<section id="situación-educativa-y-datos" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="situación-educativa-y-datos"><span class="header-section-number">6.2</span> .Situación educativa y datos</h2>
+<p>Una institución compara las calificaciones de dos grupos independientes de estudiantes de grado décimo:</p>
+<ul>
+<li>Grupo 1: metodología tradicional.</li>
+<li>Grupo 2: aprendizaje activo.</li>
+</ul>
+<p>Cada estudiante presenta una única calificación en la prueba de Matemáticas.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>tradicional <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="dv">72</span>, <span class="dv">75</span>, <span class="dv">78</span>, <span class="dv">74</span>, <span class="dv">70</span>, <span class="dv">77</span>, <span class="dv">73</span>, <span class="dv">76</span>, <span class="dv">71</span>, <span class="dv">79</span>,</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="dv">74</span>, <span class="dv">72</span>, <span class="dv">75</span>, <span class="dv">77</span>, <span class="dv">73</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>activo <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  <span class="dv">68</span>, <span class="dv">82</span>, <span class="dv">75</span>, <span class="dv">91</span>, <span class="dv">73</span>, <span class="dv">86</span>, <span class="dv">79</span>, <span class="dv">95</span>, <span class="dv">70</span>, <span class="dv">88</span>,</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  <span class="dv">77</span>, <span class="dv">84</span>, <span class="dv">92</span>, <span class="dv">74</span>, <span class="dv">81</span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>datos_independientes <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">grupo =</span> <span class="fu">factor</span>(</span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rep</span>(</span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a>      <span class="fu">c</span>(<span class="st">"Tradicional"</span>, <span class="st">"Aprendizaje activo"</span>),</span>
+<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a>      <span class="at">each =</span> <span class="dv">15</span></span>
+<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">calificacion =</span> <span class="fu">c</span>(tradicional, activo)</span>
+<span id="cb36-19"><a href="#cb36-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb36-20"><a href="#cb36-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-21"><a href="#cb36-21" aria-hidden="true" tabindex="-1"></a>datos_independientes</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 30 × 2
+   grupo       calificacion
+   &lt;fct&gt;              &lt;dbl&gt;
+ 1 Tradicional           72
+ 2 Tradicional           75
+ 3 Tradicional           78
+ 4 Tradicional           74
+ 5 Tradicional           70
+ 6 Tradicional           77
+ 7 Tradicional           73
+ 8 Tradicional           76
+ 9 Tradicional           71
+10 Tradicional           79
+# ℹ 20 more rows</code></pre>
+</div>
+</div>
+</section>
+<section id="descriptivos-y-gráficos" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="descriptivos-y-gráficos"><span class="header-section-number">6.3</span> .Descriptivos y gráficos</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>datos_independientes <span class="sc">|&gt;</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(grupo) <span class="sc">|&gt;</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">media =</span> <span class="fu">mean</span>(calificacion),</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">desviacion =</span> <span class="fu">sd</span>(calificacion),</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">varianza =</span> <span class="fu">var</span>(calificacion),</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">mediana =</span> <span class="fu">median</span>(calificacion),</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">minimo =</span> <span class="fu">min</span>(calificacion),</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">maximo =</span> <span class="fu">max</span>(calificacion),</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 8
+  grupo                  n media desviacion varianza mediana minimo maximo
+  &lt;fct&gt;              &lt;int&gt; &lt;dbl&gt;      &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
+1 Aprendizaje activo    15  81         8.28    68.6       81     68     95
+2 Tradicional           15  74.4       2.64     6.97      74     70     79</code></pre>
+</div>
+</div>
+<p><strong>Histogramas y densidad por grupo</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(datos_independientes, <span class="fu">aes</span>(<span class="at">x =</span> calificacion)) <span class="sc">+</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">after_stat</span>(density)),</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">bins =</span> <span class="dv">7</span>,</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"skyblue"</span>,</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.65</span></span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">color =</span> <span class="st">"darkred"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>grupo, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Distribución de calificaciones por metodología"</span>,</span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Calificación"</span>,</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Densidad"</span></span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Gráficos Q-Q por grupo</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(datos_independientes, <span class="fu">aes</span>(<span class="at">sample =</span> calificacion)) <span class="sc">+</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq_line</span>(<span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>grupo, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Gráficos Q-Q por grupo"</span>,</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Cuantiles teóricos normales"</span>,</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Cuantiles muestrales"</span></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Diagramas de caja</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  datos_independientes,</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> grupo, <span class="at">y =</span> calificacion, <span class="at">fill =</span> grupo)</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.08</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Comparación de calificaciones entre grupos"</span>,</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Metodología"</span>,</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Calificación"</span></span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="pruebas-analíticas-de-normalidad" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="pruebas-analíticas-de-normalidad"><span class="header-section-number">6.4</span> .Pruebas analíticas de normalidad</h2>
+<p>Se evalúa la normalidad de cada grupo por separado.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>shapiro_tradicional <span class="ot">&lt;-</span> <span class="fu">shapiro.test</span>(tradicional)</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>shapiro_activo <span class="ot">&lt;-</span> <span class="fu">shapiro.test</span>(activo)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>shapiro_tradicional</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  tradicional
+W = 0.97632, p-value = 0.9382</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>shapiro_activo</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  activo
+W = 0.97117, p-value = 0.875</code></pre>
+</div>
+</div>
+<p>Hipótesis para cada grupo:</p>
+<p><span class="math display">
+H_0:\text{la población del grupo sigue una distribución normal}
+</span></p>
+<p><span class="math display">
+H_1:\text{la población del grupo no sigue una distribución normal}
+</span></p>
+<p>Se interpretan los valores p junto con los histogramas, los gráficos Q-Q y la revisión de valores atípicos.</p>
+</section>
+<section id="homocedasticidad" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="homocedasticidad"><span class="header-section-number">6.5</span> .Homocedasticidad</h2>
+<p>La homocedasticidad se refiere a la igualdad de varianzas poblacionales.</p>
+<p><span class="math display">
+H_0:\sigma_1^2=\sigma_2^2
+</span></p>
+<p><span class="math display">
+H_1:\sigma_1^2\neq\sigma_2^2
+</span></p>
+<p>Se utiliza Levene centrada en la mediana (Brown-Forsythe):</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>prueba_levene <span class="ot">&lt;-</span> car<span class="sc">::</span><span class="fu">leveneTest</span>(</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  calificacion <span class="sc">~</span> grupo,</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> datos_independientes,</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">center =</span> median</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>prueba_levene</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Levene's Test for Homogeneity of Variance (center = median)
+      Df F value    Pr(&gt;F)    
+group  1   15.34 0.0005253 ***
+      28                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<p>Regla de decisión:</p>
+<ul>
+<li>Si <span class="math inline">p&gt;0.05</span>, no se rechaza la igualdad de varianzas.</li>
+<li>Si <span class="math inline">p\leq0.05</span>, se rechaza la igualdad de varianzas.</li>
+</ul>
+<p>La prueba de Levene evalúa dispersión, no igualdad de medias. Una prueba de Levene significativa orienta a no utilizar la versión de Student que combina las varianzas como si fueran iguales.</p>
+</section>
+<section id="caso-a-varianzas-poblacionales-desconocidas-pero-iguales" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="caso-a-varianzas-poblacionales-desconocidas-pero-iguales"><span class="header-section-number">6.6</span> .Caso A: varianzas poblacionales desconocidas pero iguales</h2>
+<p>Cuando la normalidad es razonable y la igualdad de varianzas es plausible, se utiliza la prueba t de Student con varianza combinada.</p>
+<p><strong>Hipótesis</strong></p>
+<p><span class="math display">
+H_0:\mu_1=\mu_2
+</span></p>
+<p><span class="math display">
+H_1:\mu_1\neq\mu_2
+</span></p>
+<p><strong>Varianza combinada</strong></p>
+<p><span class="math display">
+S_p^2=
+\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}
+{n_1+n_2-2}
+</span></p>
+<p><strong>Estadístico t</strong></p>
+<p><span class="math display">
+t=\frac{\bar X_1-\bar X_2}
+{S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}
+</span></p>
+<p>Grados de libertad:</p>
+<p><span class="math display">
+gl=n_1+n_2-2
+</span></p>
+<p><strong>Cálculo en R</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>n1 <span class="ot">&lt;-</span> <span class="fu">length</span>(tradicional)</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>n2 <span class="ot">&lt;-</span> <span class="fu">length</span>(activo)</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>media1 <span class="ot">&lt;-</span> <span class="fu">mean</span>(tradicional)</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>media2 <span class="ot">&lt;-</span> <span class="fu">mean</span>(activo)</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>var1 <span class="ot">&lt;-</span> <span class="fu">var</span>(tradicional)</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>var2 <span class="ot">&lt;-</span> <span class="fu">var</span>(activo)</span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>varianza_combinada <span class="ot">&lt;-</span> (</span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>  (n1 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> var1 <span class="sc">+</span> (n2 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> var2</span>
+<span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a>) <span class="sc">/</span> (n1 <span class="sc">+</span> n2 <span class="sc">-</span> <span class="dv">2</span>)</span>
+<span id="cb49-13"><a href="#cb49-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-14"><a href="#cb49-14" aria-hidden="true" tabindex="-1"></a>sp <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(varianza_combinada)</span>
+<span id="cb49-15"><a href="#cb49-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-16"><a href="#cb49-16" aria-hidden="true" tabindex="-1"></a>t_student <span class="ot">&lt;-</span> (media1 <span class="sc">-</span> media2) <span class="sc">/</span></span>
+<span id="cb49-17"><a href="#cb49-17" aria-hidden="true" tabindex="-1"></a>  (sp <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">1</span><span class="sc">/</span>n1 <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span>n2))</span>
+<span id="cb49-18"><a href="#cb49-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-19"><a href="#cb49-19" aria-hidden="true" tabindex="-1"></a>gl_student <span class="ot">&lt;-</span> n1 <span class="sc">+</span> n2 <span class="sc">-</span> <span class="dv">2</span></span>
+<span id="cb49-20"><a href="#cb49-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-21"><a href="#cb49-21" aria-hidden="true" tabindex="-1"></a>p_student <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(</span>
+<span id="cb49-22"><a href="#cb49-22" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">abs</span>(t_student),</span>
+<span id="cb49-23"><a href="#cb49-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">df =</span> gl_student</span>
+<span id="cb49-24"><a href="#cb49-24" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb49-25"><a href="#cb49-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-26"><a href="#cb49-26" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb49-27"><a href="#cb49-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">media_grupo1 =</span> media1,</span>
+<span id="cb49-28"><a href="#cb49-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">media_grupo2 =</span> media2,</span>
+<span id="cb49-29"><a href="#cb49-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">varianza_combinada =</span> varianza_combinada,</span>
+<span id="cb49-30"><a href="#cb49-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">t_calculado =</span> t_student,</span>
+<span id="cb49-31"><a href="#cb49-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">grados_libertad =</span> gl_student,</span>
+<span id="cb49-32"><a href="#cb49-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">valor_p =</span> p_student</span>
+<span id="cb49-33"><a href="#cb49-33" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  media_grupo1 media_grupo2 varianza_combinada t_calculado grados_libertad
+1         74.4           81           37.77143   -2.940985              28
+      valor_p
+1 0.006496956</code></pre>
+</div>
+</div>
+<p><strong>Ejecución directa con R</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>prueba_student <span class="ot">&lt;-</span> <span class="fu">t.test</span>(</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  tradicional,</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>  activo,</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span>,</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">var.equal =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">conf.level =</span> <span class="fl">0.95</span></span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>prueba_student</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Two Sample t-test
+
+data:  tradicional and activo
+t = -2.941, df = 28, p-value = 0.006497
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -11.196924  -2.003076
+sample estimates:
+mean of x mean of y 
+     74.4      81.0 </code></pre>
+</div>
+</div>
+<p><strong>Interpretación:</strong> el resultado de esta prueba corresponde al escenario en que las varianzas se consideran iguales. No se debe elegir esta opción si la evidencia y el contexto indican varianzas diferentes.</p>
+</section>
+<section id="caso-b-varianzas-poblacionales-desconocidas-y-diferentes" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="caso-b-varianzas-poblacionales-desconocidas-y-diferentes"><span class="header-section-number">6.7</span> .Caso B: varianzas poblacionales desconocidas y diferentes</h2>
+<p>Cuando la normalidad es razonable, pero la igualdad de varianzas no es plausible, se utiliza la prueba t de Welch.</p>
+<p><strong>Hipótesis</strong></p>
+<p><span class="math display">
+H_0:\mu_1=\mu_2
+</span></p>
+<p><span class="math display">
+H_1:\mu_1\neq\mu_2
+</span></p>
+<p><strong>Estadístico de Welch</strong></p>
+<p><span class="math display">
+t=\frac{\bar X_1-\bar X_2}
+{\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}}}
+</span></p>
+<p><strong>Grados de libertad aproximados:</strong></p>
+<p><span class="math display">
+gl=
+\frac{
+\left(\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}\right)^2
+}{
+\frac{\left(\frac{S_1^2}{n_1}\right)^2}{n_1-1}
++
+\frac{\left(\frac{S_2^2}{n_2}\right)^2}{n_2-1}
+}
+</span></p>
+<p><strong>Cálculo manual en R</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>ee_welch <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(var1<span class="sc">/</span>n1 <span class="sc">+</span> var2<span class="sc">/</span>n2)</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>t_welch <span class="ot">&lt;-</span> (media1 <span class="sc">-</span> media2) <span class="sc">/</span> ee_welch</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>gl_welch <span class="ot">&lt;-</span> (var1<span class="sc">/</span>n1 <span class="sc">+</span> var2<span class="sc">/</span>n2)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span></span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>  (</span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>    (var1<span class="sc">/</span>n1)<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span>(n1 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>    (var2<span class="sc">/</span>n2)<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span>(n2 <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>p_welch <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(</span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">abs</span>(t_welch),</span>
+<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">df =</span> gl_welch</span>
+<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb53-15"><a href="#cb53-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-16"><a href="#cb53-16" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">media_grupo1 =</span> media1,</span>
+<span id="cb53-18"><a href="#cb53-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">media_grupo2 =</span> media2,</span>
+<span id="cb53-19"><a href="#cb53-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">error_estandar =</span> ee_welch,</span>
+<span id="cb53-20"><a href="#cb53-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">t_calculado =</span> t_welch,</span>
+<span id="cb53-21"><a href="#cb53-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">grados_libertad =</span> gl_welch,</span>
+<span id="cb53-22"><a href="#cb53-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">valor_p =</span> p_welch</span>
+<span id="cb53-23"><a href="#cb53-23" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  media_grupo1 media_grupo2 error_estandar t_calculado grados_libertad
+1         74.4           81       2.244146   -2.940985        16.81754
+      valor_p
+1 0.009211171</code></pre>
+</div>
+</div>
+<p><strong>Ejecución directa con R</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>prueba_welch <span class="ot">&lt;-</span> <span class="fu">t.test</span>(</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  tradicional,</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>  activo,</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span>,</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">var.equal =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">conf.level =</span> <span class="fl">0.95</span></span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>prueba_welch</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  tradicional and activo
+t = -2.941, df = 16.818, p-value = 0.009211
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -11.33865  -1.86135
+sample estimates:
+mean of x mean of y 
+     74.4      81.0 </code></pre>
+</div>
+</div>
+<p><strong>Interpretación</strong></p>
+<p>Si el valor p es menor o igual que 0.05, se rechaza la igualdad de medias poblacionales. El intervalo de confianza permite evaluar la magnitud y dirección de la diferencia.</p>
+<p>En este conjunto de datos, la dispersión del grupo de aprendizaje activo es mucho mayor que la del grupo tradicional. La prueba de Levene debe interpretarse antes de decidir entre Student con varianzas iguales y Welch.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La prueba t de Welch es una alternativa válida y robusta frente a la desigualdad de varianzas. En la práctica, puede utilizarse como opción predeterminada para comparar dos medias independientes, incluso cuando las varianzas no parecen muy distintas.</p>
+</div>
+</div>
+</section>
+<section id="alternativa-no-paramétrica-para-dos-muestras-independientes-mann-whitney" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="alternativa-no-paramétrica-para-dos-muestras-independientes-mann-whitney"><span class="header-section-number">6.8</span> .Alternativa no paramétrica para dos muestras independientes: Mann-Whitney</h2>
+<p>Cuando la normalidad no resulta razonable y el objetivo es comparar las distribuciones o rangos de dos grupos independientes, se puede utilizar la prueba U de Mann-Whitney (en R aparece como Wilcoxon rank sum test).</p>
+<p><strong>Hipótesis</strong></p>
+<p>Formulación general:</p>
+<p><span class="math display">
+H_0:\text{las distribuciones de los dos grupos son iguales}
+</span></p>
+<p><span class="math display">
+H_1:\text{las distribuciones de los dos grupos son diferentes}
+</span></p>
+<p>Si las distribuciones tienen formas y dispersiones similares, puede interpretarse como una comparación de localización. No debe afirmarse automáticamente que contrasta medianas si las formas de las distribuciones son muy diferentes.</p>
+<p><strong>Procedimiento</strong></p>
+<ol type="1">
+<li>Combinar las observaciones de ambos grupos.</li>
+<li>Ordenarlas de menor a mayor.</li>
+<li>Asignar rangos; los empates reciben rangos promedio.</li>
+<li>Sumar los rangos de cada grupo.</li>
+<li>Calcular el estadístico de rangos y el valor p.</li>
+<li>Tomar una decisión con <span class="math inline">\alpha=0.05</span>.</li>
+</ol>
+<p><strong>Ejecución en R</strong></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>prueba_mann_whitney <span class="ot">&lt;-</span> <span class="fu">wilcox.test</span>(</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>  tradicional,</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>  activo,</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span>,</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">exact =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">correct =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">conf.int =</span> <span class="cn">TRUE</span></span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>prueba_mann_whitney</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon rank sum test with continuity correction
+
+data:  tradicional and activo
+W = 57, p-value = 0.02225
+alternative hypothesis: true location shift is not equal to 0
+95 percent confidence interval:
+ -12.0000118  -0.9999419
+sample estimates:
+difference in location 
+             -6.000006 </code></pre>
+</div>
+</div>
+<p>En R, para dos muestras independientes, el estadístico se presenta como <code>W</code>. La convención de R no debe confundirse sin explicación con todas las definiciones tabulares del estadístico U.</p>
+<p><strong>Interpretación</strong></p>
+<ul>
+<li>Si <span class="math inline">p\leq0.05</span>, se rechaza la hipótesis nula de igualdad de distribuciones.</li>
+<li>Si <span class="math inline">p&gt;0.05</span>, no se rechaza la hipótesis nula.</li>
+</ul>
+<p>La interpretación debe considerar la forma y dispersión de las distribuciones. Si estas son similares, se puede hablar de diferencia de localización; si no lo son, se debe mantener la conclusión sobre distribuciones/rangos.</p>
+</section>
+</section>
+<section id="resumen-comparativo-de-pruebas-y-supuestos" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> .Resumen comparativo de pruebas y supuestos</h1>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Escenario</th>
+<th>Prueba paramétrica</th>
+<th>Alternativa no paramétrica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Una muestra, una media, varianza poblacional desconocida</td>
+<td>t de una muestra</td>
+<td>Wilcoxon de una muestra o prueba de signos, para localización/mediana</td>
+</tr>
+<tr class="even">
+<td>Dos mediciones relacionadas en los mismos sujetos</td>
+<td>t pareada</td>
+<td>Wilcoxon de rangos con signo o prueba de signos</td>
+</tr>
+<tr class="odd">
+<td>Dos grupos independientes, varianzas iguales</td>
+<td>t de Student con varianza combinada</td>
+<td>Mann-Whitney para distribuciones/rangos</td>
+</tr>
+<tr class="even">
+<td>Dos grupos independientes, varianzas diferentes</td>
+<td>t de Welch</td>
+<td>Mann-Whitney para distribuciones/rangos</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advertencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Las alternativas no paramétricas no siempre contrastan el mismo parámetro que la prueba t. La prueba t contrasta medias. Wilcoxon y Mann-Whitney se basan en rangos y localización/distribución bajo condiciones particulares. Si el objetivo central es comparar medias, considere métodos robustos, bootstrap o pruebas de permutación apropiadas para la diferencia de medias.</p>
+</div>
+</div>
+</section>
+<section id="ruta-de-decisión-para-seleccionar-una-prueba" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> .Ruta de decisión para seleccionar una prueba</h1>
+<section id="una-muestra" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="una-muestra"><span class="header-section-number">8.1</span> .Una muestra</h2>
+<ol type="1">
+<li>Definir si se desea contrastar una media poblacional.</li>
+<li>Revisar el diseño, la variable y la distribución.</li>
+<li>Si la normalidad es razonable, utilizar t de una muestra cuando la varianza poblacional es desconocida.</li>
+<li>Si la normalidad no es razonable, considerar Wilcoxon de una muestra o prueba de signos, teniendo presente que contrastan localización y no directamente la media.</li>
+</ol>
+</section>
+<section id="muestras-pareadas" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="muestras-pareadas"><span class="header-section-number">8.2</span> .Muestras pareadas</h2>
+<ol type="1">
+<li>Confirmar que las observaciones están emparejadas.</li>
+<li>Calcular las diferencias individuales.</li>
+<li>Evaluar gráficamente y mediante Shapiro-Wilk la distribución de las diferencias.</li>
+<li>Si las diferencias son aproximadamente normales y no presentan valores extremos problemáticos, utilizar t pareada.</li>
+<li>Si no, considerar Wilcoxon pareada cuando la simetría sea plausible, o la prueba de signos si no se desea asumir simetría.</li>
+</ol>
+</section>
+<section id="muestras-independientes" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="muestras-independientes"><span class="header-section-number">8.3</span> .Muestras independientes</h2>
+<ol type="1">
+<li>Confirmar que los grupos son independientes.</li>
+<li>Evaluar la distribución de cada grupo y revisar valores atípicos.</li>
+<li>Si el análisis paramétrico es razonable, decidir entre Student con varianzas iguales y Welch.</li>
+<li>Levene puede orientar sobre la igualdad de varianzas, pero Welch evita imponer igualdad.</li>
+<li>Si la normalidad no es razonable y el objetivo es comparar distribuciones/rangos, considerar Mann-Whitney.</li>
+</ol>
+</section>
+</section>
+<section id="actividades-propuestas" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> .Actividades propuestas</h1>
+<section id="actividad-1.-una-media-poblacional" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="actividad-1.-una-media-poblacional"><span class="header-section-number">9.1</span> .Actividad 1. Una media poblacional</h2>
+<p>Una universidad afirma que sus estudiantes dedican 15 horas semanales al trabajo autónomo. Se selecciona una muestra de 18 estudiantes y se registran las horas:</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>actividad_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>  <span class="dv">13</span>, <span class="dv">16</span>, <span class="dv">14</span>, <span class="dv">15</span>, <span class="dv">12</span>, <span class="dv">17</span>, <span class="dv">14</span>, <span class="dv">16</span>, <span class="dv">13</span>,</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>  <span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">14</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">15</span>, <span class="dv">13</span>, <span class="dv">17</span>, <span class="dv">14</span></span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+<p>Desarrolle:</p>
+<ol type="1">
+<li>Formule las hipótesis para una prueba bilateral.</li>
+<li>Calcule los estadísticos descriptivos.</li>
+<li>Realice histograma, gráfico Q-Q y Shapiro-Wilk.</li>
+<li>Si resulta razonable el supuesto de normalidad, aplique la prueba t de una muestra con <span class="math inline">\mu_0=15</span>.</li>
+<li>Interprete el valor p y el intervalo de confianza.</li>
+<li>Aplique Wilcoxon de una muestra y explique por qué su parámetro de interés no es exactamente la media.</li>
+</ol>
+</section>
+<section id="actividad-2.-diferencia-de-medias-pareadas" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="actividad-2.-diferencia-de-medias-pareadas"><span class="header-section-number">9.2</span> .Actividad 2. Diferencia de medias pareadas</h2>
+<p>Una docente mide el desempeño de 12 estudiantes antes y después de una estrategia de tutoría:</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>actividad_pre <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">55</span>, <span class="dv">60</span>, <span class="dv">58</span>, <span class="dv">62</span>, <span class="dv">57</span>, <span class="dv">64</span>, <span class="dv">59</span>, <span class="dv">61</span>, <span class="dv">56</span>, <span class="dv">63</span>, <span class="dv">60</span>, <span class="dv">58</span>)</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>actividad_post <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">61</span>, <span class="dv">66</span>, <span class="dv">63</span>, <span class="dv">67</span>, <span class="dv">62</span>, <span class="dv">70</span>, <span class="dv">64</span>, <span class="dv">65</span>, <span class="dv">61</span>, <span class="dv">68</span>, <span class="dv">65</span>, <span class="dv">62</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+<p>Desarrolle:</p>
+<ol type="1">
+<li>Defina la variable diferencia.</li>
+<li>Formule las hipótesis para determinar si existe un cambio promedio.</li>
+<li>Realice gráficos y Shapiro-Wilk sobre las diferencias.</li>
+<li>Aplique la prueba t pareada si los supuestos son razonables.</li>
+<li>Aplique Wilcoxon pareada y la prueba de signos.</li>
+<li>Compare las conclusiones y explique qué parámetro evalúa cada prueba.</li>
+</ol>
+</section>
+<section id="actividad-3.-dos-muestras-independientes" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="actividad-3.-dos-muestras-independientes"><span class="header-section-number">9.3</span> .Actividad 3. Dos muestras independientes</h2>
+<p>Se comparan dos grupos independientes de estudiantes. Las calificaciones son:</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>actividad_A <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">65</span>, <span class="dv">68</span>, <span class="dv">70</span>, <span class="dv">72</span>, <span class="dv">67</span>, <span class="dv">69</span>, <span class="dv">71</span>, <span class="dv">66</span>, <span class="dv">73</span>, <span class="dv">68</span>, <span class="dv">70</span>, <span class="dv">67</span>)</span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>actividad_B <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">70</span>, <span class="dv">78</span>, <span class="dv">74</span>, <span class="dv">85</span>, <span class="dv">69</span>, <span class="dv">82</span>, <span class="dv">76</span>, <span class="dv">91</span>, <span class="dv">73</span>, <span class="dv">87</span>, <span class="dv">79</span>, <span class="dv">84</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+<p>Desarrolle:</p>
+<ol type="1">
+<li>Formule las hipótesis para comparar los promedios.</li>
+<li>Calcule descriptivos y gráficos.</li>
+<li>Realice Shapiro-Wilk para cada grupo.</li>
+<li>Evalúe homocedasticidad mediante Levene.</li>
+<li>Ejecute la prueba t de Student con varianzas iguales.</li>
+<li>Ejecute la prueba t de Welch.</li>
+<li>Ejecute Mann-Whitney.</li>
+<li>Explique cuál prueba corresponde al objetivo y a los supuestos y compare sus interpretaciones.</li>
+</ol>
+</section>
+</section>
+<section id="plantilla-de-redacción-de-resultados" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> .Plantilla de redacción de resultados</h1>
+<section id="prueba-t-de-una-muestra" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="prueba-t-de-una-muestra"><span class="header-section-number">10.1</span> .Prueba t de una muestra</h2>
+<p>“Se realizó una prueba t de una muestra para determinar si el promedio poblacional de [variable] difería de [valor de referencia]. Se obtuvo <span class="math inline">t(gl)=...</span>, <span class="math inline">p=...</span>, con un intervalo de confianza del 95 % de […, …]. Por tanto, [se rechaza/no se rechaza] la hipótesis nula. En el contexto del estudio, …”.</p>
+</section>
+<section id="prueba-t-pareada" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="prueba-t-pareada"><span class="header-section-number">10.2</span> .Prueba t pareada</h2>
+<p>“Se compararon las mediciones de [variable] antes y después de [intervención] en los mismos participantes. La diferencia media fue de […]. La prueba t pareada produjo <span class="math inline">t(gl)=...</span>, <span class="math inline">p=...</span>. Por tanto, …”.</p>
+</section>
+<section id="prueba-t-para-muestras-independientes" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="prueba-t-para-muestras-independientes"><span class="header-section-number">10.3</span> .Prueba t para muestras independientes</h2>
+<p>“Se compararon las medias de [variable] entre [grupo 1] y [grupo 2]. Tras revisar la distribución y la igualdad de varianzas, se utilizó la prueba [Student/Welch]. El resultado fue <span class="math inline">t(gl)=...</span>, <span class="math inline">p=...</span>, con un intervalo de confianza del 95 % de […, …]. Por tanto, …”.</p>
+</section>
+<section id="prueba-no-paramétrica" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="prueba-no-paramétrica"><span class="header-section-number">10.4</span> .Prueba no paramétrica</h2>
+<p>“Se aplicó la prueba [Wilcoxon/Mann-Whitney/prueba de signos] para comparar [localización/distribuciones/dirección de las diferencias] entre […]. Se obtuvo un valor p de […]. Por tanto, …”.</p>
+</section>
+</section>
+<section id="conclusiones" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> .Conclusiones</h1>
+<p>La inferencia estadística exige identificar correctamente el diseño y el parámetro de interés:</p>
+<ul>
+<li>Para una media poblacional con varianza desconocida, la prueba t de una muestra contrasta la media utilizando la desviación estándar muestral.</li>
+<li>Para mediciones relacionadas, la prueba t pareada analiza las diferencias individuales y evalúa la normalidad de esas diferencias.</li>
+<li>Para dos grupos independientes, Student con varianza combinada supone varianzas iguales; Welch permite varianzas diferentes.</li>
+<li>Las pruebas no paramétricas ofrecen alternativas basadas en rangos o signos, pero no necesariamente contrastan el mismo parámetro que las pruebas t.</li>
+</ul>
+<p>La interpretación debe incluir hipótesis, estadístico, grados de libertad cuando corresponda, valor p, intervalo de confianza y conclusión contextual. La significancia estadística debe complementarse con la magnitud del efecto y la relevancia educativa del resultado.</p>
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referencias</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-car" class="csl-entry" role="listitem">
+Fox, John, y Sanford Weisberg. 2019. <span>«An <span></span>R<span></span> Companion to Applied Regression»</span>. <a href="https://www.john-fox.ca/Companion/">https://www.john-fox.ca/Companion/</a>.
+</div>
+<div id="ref-patchwork" class="csl-entry" role="listitem">
+Pedersen, Thomas Lin. 2025. <span>«patchwork: The Composer of Plots»</span>. <a href="https://doi.org/10.32614/CRAN.package.patchwork">https://doi.org/10.32614/CRAN.package.patchwork</a>.
+</div>
+<div id="ref-tidyverse" class="csl-entry" role="listitem">
+Wickham, Hadley, Mara Averick, Jennifer Bryan, Winston Chang, Lucy D’Agostino McGowan, Romain François, Garrett Grolemund, et&nbsp;al. 2019. <span>«Welcome to the <span></span>tidyverse<span></span>»</span> 4: 1686. <a href="https://doi.org/10.21105/joss.01686">https://doi.org/10.21105/joss.01686</a>.
+</div>
+<div id="ref-kableExtra" class="csl-entry" role="listitem">
+Zhu, Hao. 2024. <span>«kableExtra: Construct Complex Table with ’kable’ and Pipe Syntax»</span>. <a href="https://doi.org/10.32614/CRAN.package.kableExtra">https://doi.org/10.32614/CRAN.package.kableExtra</a>.
+</div>
+</div></section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+<script src="index_files/libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

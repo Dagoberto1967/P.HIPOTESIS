@@ -1,0 +1,27 @@
+
+/* Evitar desbordamiento horizontal */
+body {
+  overflow-x: hidden;
+}
+
+/* Ajustar bloques de código */
+pre {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+}
+
+/* Ajustar tablas */
+table {
+  max-width: 100%;
+}
+
+/* Ajustar textos */
+p {
+  overflow-wrap: break-word;
+}
+
+/* Ajustar ecuaciones matemáticas */
+.math.display {
+  max-width: 100%;
+  overflow-x: auto;
+}
